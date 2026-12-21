@@ -1,8 +1,9 @@
 # Design
 
 A single Python process accepts an explicit command and exits. The standard library
-provides SQLite, structured data, escaping, time zones and tests. There is no web
-server, agent shell, external dependency or delivery path. Run from a trusted local folder.
+provides SQLite, structured data, escaping, time zones and tests. The fixture mode
+runs wholly offline. The private cached-release mode starts temporary llama.cpp
+processes on loopback. Run either mode from a trusted local folder.
 
 ## Trust boundaries
 
@@ -27,3 +28,17 @@ The business target is Monday and Thursday at 08:00 Asia/Kolkata. No sleeping Ma
 guarantee a deadline. A preliminary issue can be too thin and must then be flagged.
 Freshness takes priority over filling a buffer. A final release after a factual change
 requires a fresh review. Multi-source agreement cannot establish ground truth.
+
+## Private cached-release pipeline
+
+The newsletter CLI runs `private-draft`, `private-export` and `private-verify`.
+A project lock serializes draft and export work. Drafting validates the seven
+cached official releases and reviewed baseline, loads Qwen3 4B to map claims
+to exact source passages, then loads Qwen3 8B to draft the exercises. Each
+loopback server exits before the next stage. The draft is held in its own job folder.
+
+A reviewer checks the exact staged draft and can refine exercises in a decision
+bound to the draft digest. Export rechecks the source identity and claim references,
+then saves a SQLite snapshot and writes HTML, text, JSON and separate internal
+evidence and QA. Private verification compares those files with the committed
+snapshot and completion marker.
