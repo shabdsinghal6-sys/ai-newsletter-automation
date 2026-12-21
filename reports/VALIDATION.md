@@ -82,3 +82,36 @@ approved source links and omitted internal evidence references. The snapshot
 kept release_allowed false. All 53 automated tests and the release audit passed.
 No source fetch or Ollama inference was used. Private Mac output remains under
 runtime/private-editions/mac-pipeline-test.
+
+## Workspace audit and previously untested release batch
+
+Verified the Apple Silicon llama.cpp binary, archive and both GGUF digests against
+the recorded values. The previous reviewed SQLite export verified again, and the
+fictional dry run completed. On the incoming GitHub main checkpoint, 33 shared
+files matched their local Git blob IDs exactly. The only extra project file was
+an obsolete independent experiment, archived in the ignored runtime directory.
+GitHub confirmed private visibility. Native git still could not authenticate
+noninteractively. The working directory remains a source snapshot, and the
+parent-level doctor.py copy matches the project copy. Raw notes, weights, logs,
+decisions, drafts, and database exports remain local.
+
+Refreshed the latest release of each of the same seven approved projects using
+one public API request per project. All tags and note bodies were unchanged.
+One additional bounded release-list request per project supplied the next stable
+note, previously untested here. The retrospective used PyTorch 2.15.0, vLLM 0.34.0,
+Diffusers 0.42.1, ONNX Runtime 1.30.1, Anthropic Python SDK 2.22.0, OpenAI Python
+SDK 3.74.0, and Transformers 5.27.0. Their release dates span October 27 to
+December 18, 2026 UTC. The newest releases were checked separately, rather than
+presenting this older batch as new releases.
+
+Prepared a new source-checked baseline for these notes, including per-story
+exercise topics. On the Mac, standalone Qwen3 4B matched all eleven source
+references and 8B drafted seven sets of exercises. The draft contained 1,312
+reader words. An independent review checked all claims, headings and dates again
+and revised the exercises. Pending and stale decisions blocked export. The
+reviewed edition contains 1,340 reader words (6.7 minutes at 200 words/minute).
+All reader and internal files verified against SQLite. All seven HTML source
+links point to the intended notes, files are owner-only, and both model processes
+shut down. The offline test suite passed 54 tests and the release audit passed.
+The private edition and review materials are under
+runtime/private-editions/fresh-source-test. Publication stays disabled.
