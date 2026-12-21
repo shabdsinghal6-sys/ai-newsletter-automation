@@ -154,3 +154,28 @@ The draft verifies the curated passages with 4B and uses 8B for the exercises.
 Follow the private export instructions above, passing the same cache and
 baseline paths to `private-export`. The separate final editorial review still
 binds to that specific draft.
+
+## Avoid repeating coverage
+
+Ranking excludes release URLs in the owner-confirmed local publication history.
+During extraction, 4B also compares promising suggested passages with
+higher-ranked suggestions and recent publication summaries. It removes a
+semantic match only when the model identifies the same specific change in
+both comparison orders. Unclear results stay in review. The intake records
+suppressed passages and the history revision it used. A history change requires
+a fresh intake before review, drafting, or export. Coverage is conservative:
+the shared-word shortlist can miss paraphrases, and an exact previously covered
+release URL is excluded at release level.
+
+Private drafts and exports never add publication history. After an edition has
+actually been published externally, record its verified version and actual
+timezone-qualified timestamp with:
+
+```sh
+python3 -B -m newsletter record-publication my-edition --version 1 \
+  --published-at '2026-12-21T08:00:00+05:30'
+```
+
+This only writes local history. Use `--publication-history` to select a separate
+history database for validation. Use the same path for ranking, intake, source
+review, private drafting and private export when testing with a separate file.
