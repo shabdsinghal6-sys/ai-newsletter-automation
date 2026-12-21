@@ -29,3 +29,7 @@ The cached-release CLI now enforces four unique selections per release, filters 
 ## Claim-level review gate
 
 The cached release trial now stages raw model drafts separately and exports reader copy only from an independently reviewed claim ledger. The same-note Mac rerun and source checks are recorded in reports/VALIDATION.md. Keep the short private edition on hold for owner review.
+
+## Standalone Qwen3 full-length rerun · 21 December 2026
+
+The private cached-release trial now has a standalone llama.cpp path on the Mac with local Qwen3 4B and 8B GGUF copies. The repeatable command is in README.md. The same seven sources produced a 1,285-word assembled raw draft and a 1,248-word reviewed draft with eleven source-checked factual sentences. Both live under ignored runtime/field-edition-qwen-direct. The trial uses locked factual coverage and model-written exercises. The existing Ollama service is optional for this path. See reports/VALIDATION.md for runtime evidence, editorial changes and remaining boundaries. Owner editorial approval remains pending.
