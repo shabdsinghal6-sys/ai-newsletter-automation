@@ -28,3 +28,9 @@ All 44 offline tests passed on Darwin arm64 with Python 3.14.7. The release scan
 ## Local model check · 21 December 2026
 
 Ollama 0.40.17 served both Q4_K_M tags on loopback. On a fictional release of Finch offline editor 2.7, qwen3:8b drafted one accurate sentence. qwen3:4b exceeded the 80-token cap on plain extraction. On retry with a JSON schema, its parsed result exactly matched the expected version. The tests used sequential requests, 2048-token contexts, temperature zero and immediate unloading. This single fixture does not establish editorial quality.
+
+## Single-release private trial · 21 December 2026
+
+One unauthenticated request retrieved the official Ollama v0.40.25 release dated 19 December via GitHub's public releases API. GitHub documents public read access and limits excessive use under section H. This approval covered one private trial. Source: https://github.com/ollama/ollama/releases/tag/v0.40.25 . Access references: https://docs.github.com/en/rest/releases/releases and https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#h-api-terms .
+
+On the Mac, Qwen3 4B extracted the requested change and tag into JSON. Both matched the source exactly. Qwen3 8B drafted from those checked fields. Manual comparison confirmed the version, sign-in behavior and headless Linux qualification. The draft retained the internal cmd label, a readability issue. Both models stopped normally and Ollama reported zero loaded afterward. Raw inputs and outputs stayed in the ignored local runtime folder. This targeted test did not evaluate independent story selection, full-edition quality or recurring collection. Resume with broader validation only within a separately approved source scope.
