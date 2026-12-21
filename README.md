@@ -1,6 +1,6 @@
 # AI newsletter automation
 
-Offline development build 0.1.0 · Python 3.12+ · macOS or Linux with the IANA time zone database
+Offline development build 0.1.1 · Python 3.12+ · macOS or Linux with the IANA time zone database
 
 This release runs a fixed fictional Monday morning. It produces a reader preview
 and a preliminary Thursday draft. It never contacts a source, starts Ollama, schedules
@@ -9,7 +9,7 @@ a process or sends mail. No package installation, account or key is needed.
 ## First check
 
 Open Terminal in the project directory. The read-only diagnostic checks
-available tools, storage and SQLite. On macOS it also reads CPU and memory details.
+available tools, storage, SQLite and India time zone data. On macOS it also reads CPU and memory details.
 It does not enumerate models. Review the report before sharing it.
 
 ```sh
@@ -31,7 +31,10 @@ Expect six stories, two buffer entries and release_allowed set to false. The
 reader files are under runtime/outputs/v0001/preview. Open edition.html locally.
 The fictional links are displayed as text to prevent accidental requests.
 The internal folder holds evidence, QA and a preliminary draft. Only use a version
-with a COMPLETE marker. Check that the last command succeeded. An older export may
+with a COMPLETE marker. Run `python3 -B -m newsletter verify` to compare all six
+files and the marker against the latest committed demo run. This read-only check
+also blocks unexpected files in either output folder. The integrity check cannot
+establish the truth of a claim or grant permission to send. Check that the last command succeeded. An older export may
 still exist after a failed run. The initial fixture has 285 words including labels and links.
 
 ## Maintenance

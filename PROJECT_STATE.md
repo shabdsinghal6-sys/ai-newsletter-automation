@@ -13,7 +13,7 @@ SQLite and Git. The offline probe ran on Linux. Environment reports stay local.
 The production check is open until the owner runs doctor.py on macOS and local model
 availability, memory pressure and power conditions are verified. No inference was run.
 
-## Development checkpoint 0.1.0
+## Development checkpoint 0.1.1
 
 | Stage | Evidence available | Production gate outstanding |
 | --- | --- | --- |
@@ -29,6 +29,10 @@ The authenticated GitHub account was verified and Permission 003 authorizes a pr
 project repository. The primary repository is shabdsinghal6-sys/ai-newsletter-automation
 on main. Private visibility and push access were verified at creation. Never put exports, environment-specific reports or database files there.
 The original execution plan takes precedence over this development summary.
+
+The private main branch received 22 reviewed files in commit a625dd0.
+The subsequent offline build passed 44 tests including export verification.
+The old ZIP is an earlier checkpoint. Use GitHub main for current files.
 
 ## Next steps in order
 

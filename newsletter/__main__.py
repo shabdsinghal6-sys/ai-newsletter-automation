@@ -9,7 +9,7 @@ from datetime import datetime
 from .editorial import draft, render
 from .research import ROOT, MAX_AGE, load, rank
 from .schedule import slots
-from .storage import store, save, export, dump, folder, private
+from .storage import store, save, export, dump, folder, private, verify_latest
 
 CLOCK = datetime.fromisoformat('2026-12-21T07:30:00+05:30')
 
@@ -68,12 +68,17 @@ def run(root):
 
 def main():
     parser=argparse.ArgumentParser(description='Fictional data only. No delivery.')
-    parser.add_argument('command',choices=['demo'])
+    parser.add_argument('command',choices=['demo', 'verify'])
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
     os.umask(0o077)
     try:
-        print(dump(run(None if args.dry_run else ROOT/'runtime')))
+        if args.command == 'verify':
+            if args.dry_run:
+                parser.error('use --dry-run with demo only')
+            print(dump(verify_latest(ROOT / 'runtime')))
+        else:
+            print(dump(run(None if args.dry_run else ROOT/'runtime')))
     except (OSError,ValueError,TypeError,KeyError,sqlite3.Error,RecursionError,OverflowError) as exc:
         print('BLOCKED / '+type(exc).__name__+' / check fixtures and private storage',file=sys.stderr)
         return 1

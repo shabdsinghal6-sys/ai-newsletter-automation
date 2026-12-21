@@ -1,5 +1,11 @@
 # Release history
 
+## 0.1.1 · 2026-12-21
+
+- Verify export contents against the last committed job and enforce separate folders.
+- Check SQLite references and India time zone support. Redact diagnostic errors.
+- Expanded the offline suite to 44 tests.
+
 ## 0.1.0 · 2026-12-21
 
 - Added private workspace records, environment probe and release audit.

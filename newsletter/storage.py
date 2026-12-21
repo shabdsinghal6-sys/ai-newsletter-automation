@@ -50,6 +50,8 @@ def atomic(path, text):
 def verify(db):
     if db.execute('PRAGMA integrity_check').fetchall()!=[('ok',)]:
         raise ValueError('corrupt store')
+    if db.execute('PRAGMA foreign_key_check').fetchone() is not None:
+        raise ValueError('orphaned job')
     for fingerprint, payload in db.execute('SELECT fingerprint, payload FROM snapshots'):
         if digest(payload)!=fingerprint:
             raise ValueError('changed snapshot')
@@ -102,16 +104,71 @@ def save(db, payload):
     return version,status
 
 
+LAYOUT = {
+    'preview': {'edition.html', 'edition.txt', 'edition.json'},
+    'internal': {'evidence.json', 'qa.json', 'buffer.json'},
+}
+
+
+def check_layout(payload):
+    if payload.keys() != LAYOUT.keys() or any(
+            payload[area].keys() != names for area, names in LAYOUT.items()):
+        raise ValueError('invalid export layout')
+
+
+def check_files(target, payload):
+    check_layout(payload)
+    private(target, True)
+    for area, names in LAYOUT.items():
+        out = target / area
+        private(out, True)
+        if {f.name for f in out.iterdir()} != names:
+            raise ValueError('unexpected export files')
+        for name in names:
+            path = out / name
+            private(path)
+            expected = payload[area][name].encode('utf-8')
+            if path.stat().st_size != len(expected) or path.read_bytes() != expected:
+                raise ValueError('changed export')
+
+
+def verify_latest(root):
+    """Read the last run in read-only mode. Never create or repair a missing store."""
+    private(root, True)
+    path = root / 'demo.sqlite3'
+    private(path)
+    with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True, timeout=2)) as db:
+        db.execute('PRAGMA trusted_schema=OFF')
+        db.execute('PRAGMA query_only=ON')
+        db.execute('BEGIN')
+        if db.execute('PRAGMA user_version').fetchone() != (1,):
+            raise ValueError('store version')
+        verify(db)
+        row = db.execute('SELECT s.version,s.fingerprint,s.payload FROM jobs j '
+                         'JOIN snapshots s ON j.version=s.version ORDER BY j.id DESC LIMIT 1').fetchone()
+        if row is None:
+            raise ValueError('no completed snapshot')
+        version, fingerprint, body = row
+        private(root / 'outputs', True)
+        target = root / 'outputs' / f'v{version:04d}'
+        check_files(target, json.loads(body))
+        marker = target / 'COMPLETE'
+        private(marker)
+        if marker.stat().st_size != 65 or marker.read_bytes() != (fingerprint + chr(10)).encode():
+            raise ValueError('completion marker mismatch')
+        return {'version': version, 'export_matches_database': True, 'release_allowed': False}
+
+
 def export(root,version,payload):
+    check_layout(payload)
     target = folder(folder(root/'outputs')/f'v{version:04d}')
     marker = target/'COMPLETE'
     marker.unlink(missing_ok=True)
     for area in ('preview','internal'):
         out = folder(target/area)
         for name, content in payload[area].items():
-            if name not in {'edition.html','edition.txt','edition.json','evidence.json','qa.json','buffer.json'}:
-                raise ValueError('unexpected output')
             atomic(out/name,content)
+    check_files(target, payload)
     atomic(marker,digest(dump(payload))+'\n')
     return target
 

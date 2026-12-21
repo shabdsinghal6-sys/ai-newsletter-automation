@@ -1,6 +1,9 @@
 test_credential (test_audit.Release.test_credential) ... ok
+test_database_error_is_redacted (test_audit.Release.test_database_error_is_redacted) ... ok
 test_diagnostic (test_audit.Release.test_diagnostic) ... ok
 test_import (test_audit.Release.test_import) ... ok
+test_mac_commands_are_fixed (test_audit.Release.test_mac_commands_are_fixed) ... ok
+test_timezone_unavailable (test_audit.Release.test_timezone_unavailable) ... ok
 test_approval (test_pipeline.Calendar.test_approval) ... ok
 test_conditions (test_pipeline.Calendar.test_conditions) ... ok
 test_slots (test_pipeline.Calendar.test_slots) ... ok
@@ -33,8 +36,14 @@ test_low_value (test_pipeline.Research.test_low_value) ... ok
 test_malformed (test_pipeline.Research.test_malformed) ... ok
 test_no_unverified_numbers (test_pipeline.Research.test_no_unverified_numbers) ... ok
 test_rejected_urls (test_pipeline.Research.test_rejected_urls) ... ok
+test_changed_preview (test_pipeline.VerifyExport.test_changed_preview) ... ok
+test_extra_internal_file_in_preview (test_pipeline.VerifyExport.test_extra_internal_file_in_preview) ... ok
+test_foreign_key_damage (test_pipeline.VerifyExport.test_foreign_key_damage) ... ok
+test_missing_marker (test_pipeline.VerifyExport.test_missing_marker) ... ok
+test_no_database_created_when_missing (test_pipeline.VerifyExport.test_no_database_created_when_missing) ... ok
+test_reread (test_pipeline.VerifyExport.test_reread) ... ok
 
 ----------------------------------------------------------------------
-Ran 35 tests in 0.048s
+Ran 44 tests in 0.077s
 
 OK

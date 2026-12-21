@@ -234,3 +234,55 @@ class Calendar(unittest.TestCase):
             transition('approved','recheck',**(params|{'current':'v2'}))
         with self.assertRaises(ValueError):
             transition('preliminary','approve',**params)
+
+
+class VerifyExport(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        run(self.root)
+        self.target = self.root / 'outputs/v0001'
+
+    def test_reread(self):
+        from newsletter.storage import verify_latest
+        self.assertTrue(verify_latest(self.root)['export_matches_database'])
+        self.assertFalse(verify_latest(self.root)['release_allowed'])
+
+    def test_changed_preview(self):
+        from newsletter.storage import verify_latest
+        (self.target / 'preview/edition.txt').write_text('edited')
+        with self.assertRaises(ValueError):
+            verify_latest(self.root)
+        run(self.root)
+        self.assertTrue(verify_latest(self.root)['export_matches_database'])
+
+    def test_missing_marker(self):
+        from newsletter.storage import verify_latest
+        (self.target / 'COMPLETE').unlink()
+        with self.assertRaises(FileNotFoundError):
+            verify_latest(self.root)
+
+    def test_extra_internal_file_in_preview(self):
+        from newsletter.storage import verify_latest
+        (self.target / 'preview/qa.json').write_text('{}')
+        with self.assertRaises(ValueError):
+            verify_latest(self.root)
+        with self.assertRaises(ValueError):
+            run(self.root)
+        self.assertFalse((self.target / 'COMPLETE').exists())
+
+    def test_no_database_created_when_missing(self):
+        from newsletter.storage import verify_latest
+        other = self.root / 'fresh'
+        other.mkdir(mode=0o700)
+        with self.assertRaises(FileNotFoundError):
+            verify_latest(other)
+        self.assertEqual(list(other.iterdir()), [])
+
+    def test_foreign_key_damage(self):
+        with store() as db:
+            db.execute('PRAGMA foreign_keys=OFF')
+            db.execute("INSERT INTO jobs(version,result) VALUES (100,'reused')")
+            with self.assertRaises(ValueError):
+                verify(db)
