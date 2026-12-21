@@ -6,7 +6,7 @@ import re
 
 from .local_llama import CompletionError, model_server
 from .release_trial import INTEGER, INTERNAL, STRING, array, obj
-from .research import load
+from .research import load, plain
 
 MIN_EDITION_WORDS = 1000
 MAX_EDITION_WORDS = 1400
@@ -59,6 +59,8 @@ def checked_sources(cache, baseline):
                 or release['html_url'] != details['url'] or release['tag_name'] != details['tag']
                 or release['published_at'][:10] != details['day']):
             raise ValueError(f'release identity changed: {key}')
+        if 'exercise_topic' in story and not plain(story['exercise_topic'], limit=320):
+            raise ValueError(f'invalid reviewed exercise topic: {key}')
         passages = details['passages']
         source_lines = {line.strip() for line in release['body'].splitlines()}
         if not passages or not all(passage in source_lines for passage in passages):
@@ -112,7 +114,7 @@ def acceptable_steps(steps):
 
 def draft_exercise(generate, story, output):
     key = story['project']
-    topic = EXPERIMENTS[key]
+    topic = story.get('exercise_topic', EXPERIMENTS[key])
     lead = words(story['heading'] + ' ' + ' '.join(claim['sentence'] for claim in story['claims']))
     rules = ('Start every action with a verb such as Choose, Prepare, Record, Run, Compare, Check, '
              'or Document, and end it with a period. Use no versions, claims about products, predicted '
