@@ -8,6 +8,8 @@ from .grounded_field_trial import valid_indices
 from .local_llama import CompletionError, model_server
 from .release_collection import ranked_snapshot, release_record
 from .release_trial import INTEGER, array, obj
+from .publication_history import history_key
+from .semantic_duplicates import deduplicate
 from .research import load, plain
 from .storage import atomic, digest, dump, private
 
@@ -35,25 +37,32 @@ def suggest(generate, project, passages):
     raise ValueError(f'no bounded evidence selection for {project}')
 
 
-def stage_intake(batch, intake, days, server, small, previous=None):
-    selected, ranking = ranked_snapshot(batch, days, previous)
+def stage_intake(batch, intake, days, server, small, previous=None, published=(), history=()):
+    selected, ranking = ranked_snapshot(batch, days, previous, published)
     if not selected:
         raise ValueError('no eligible releases in this window')
     intake.mkdir(mode=0o700)
     cache = intake/'cache'
     cache.mkdir(mode=0o700)
-    entries = {}
     with model_server(server, small, intake/'4b.log') as generate:
         for candidate in selected:
-            project = candidate['project']
-            release = candidate['release']
-            passages = candidate['passages']
-            indices = suggest(generate, project, passages)
-            entries[project] = dict(url=release['html_url'], release_digest=digest(dump(release)),
-                                    passages=passages, suggested_indices=indices)
-            atomic(cache/(project+'.json'), dump(release)+'\n')
-            print('4B suggested', project, indices, flush=True)
-    intake_data = dict(ranking=ranking, entries=entries)
+            indices = suggest(generate, candidate['project'], candidate['passages'])
+            candidate['suggested_indices'] = indices
+            print('4B suggested', candidate['project'], indices, flush=True)
+        retained, semantic = deduplicate(generate, selected, history)
+
+    entries = {}
+    for candidate in retained:
+        project, release = candidate['project'], candidate['release']
+        blocked = [item['index'] for item in semantic['suppressed'] if item['url'] == release['html_url']]
+        entries[project] = dict(url=release['html_url'], release_digest=digest(dump(release)),
+                                passages=candidate['passages'], suggested_indices=candidate['suggested_indices'],
+                                blocked_indices=blocked)
+        atomic(cache/(project+'.json'), dump(release)+'\n')
+    ranking['eligible_before_semantic'] = ranking['eligible']
+    ranking['eligible'] = len(entries)
+    ranking['ranking'] = [row for row in ranking['ranking'] if row['project'] in entries]
+    intake_data = dict(ranking=ranking, entries=entries, semantic=semantic, history_key=history_key(published))
     atomic(intake/'intake.json', dump(intake_data)+'\n')
     form = dict(status='pending', intake_digest=digest(dump(intake_data)), stories=[
         dict(project=row['project'], heading='', exercise_topic='',
@@ -61,15 +70,18 @@ def stage_intake(batch, intake, days, server, small, previous=None):
         for row in ranking['ranking']
     ])
     atomic(intake/'source-review-template.json', dump(form)+'\n')
-    return dict(ranking, status='awaiting_source_review')
+    return dict(ranking, semantic=semantic, status='awaiting_source_review')
 
 
-def review_sources(intake, review):
+def review_sources(intake, review, published=()):
     private(intake, True)
     source = checked_json(intake/'intake.json')
     decision = checked_json(review)
     if decision.get('status') != 'reviewed' or decision.get('intake_digest') != digest(dump(source)):
         raise ValueError('editor must review this exact ranked intake')
+    history = history_key(published)
+    if source.get('history_key', history) != history:
+        raise ValueError('publication history changed; refresh the ranked intake')
     chosen = decision['stories']
     keys = [story['project'] for story in chosen]
     entries = source['entries']
@@ -82,6 +94,8 @@ def review_sources(intake, review):
         entry = entries[key]
         release = checked_json(intake/'cache'/(key+'.json'))
         reason, when = release_record(key, release)
+        if release['html_url'] in published:
+            raise ValueError('source release is already in publication history')
         if (reason or entry['release_digest'] != digest(dump(release)) or entry['url'] != release['html_url']):
             raise ValueError('cached release changed after intake')
         original_lines = {line.strip() for line in release['body'].splitlines()}
@@ -97,6 +111,8 @@ def review_sources(intake, review):
         ):
             raise ValueError('editor must supply bounded claims and exact evidence references')
         used = sorted({index for claim in claims for index in claim['passage_indices']})
+        if set(used).intersection(entry.get('blocked_indices',[])):
+            raise ValueError('editor selected a suppressed duplicate')
         remap = {index:position for position,index in enumerate(used)}
         evidence[key] = dict(tag=release['tag_name'], day=when.date().isoformat(),
                              url=release['html_url'], passages=[passages[index] for index in used])
@@ -115,7 +131,7 @@ def review_sources(intake, review):
     with TemporaryDirectory(prefix='.review-',dir=intake) as temporary:
         stage = Path(temporary)/'baseline'
         stage.mkdir(mode=0o700)
-        atomic(stage/'claim-review.json', dump(dict(stories=stories))+'\n')
+        atomic(stage/'claim-review.json', dump(dict(stories=stories, history_key=history))+'\n')
         atomic(stage/'evidence.json', dump(evidence)+'\n')
         os.rename(stage,destination)
     return dict(status='source_reviewed', stories=len(stories),
