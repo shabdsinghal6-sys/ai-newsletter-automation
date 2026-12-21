@@ -20,3 +20,7 @@ decision logic. No live provider, scheduler, private source or real model was ex
 Version 0.1.1 adds read-only verification of the latest export, database foreign key
 checks, and missing timezone and database failure simulations. The Mac query test
 uses a mock. It cannot certify a particular machine. See tests.txt for the rerun.
+
+## Mac verification · 21 December 2026
+
+All 44 offline tests passed on Darwin arm64 with Python 3.14.7. The release scan passed on 26 files. The dry run returned six fictional stories and two reserve entries with release blocked. No real inference was exercised.
