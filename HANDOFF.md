@@ -172,3 +172,7 @@ The owner created a new local Codex project to resolve that constraint.
    remained Linux despite the owner approving access. The owner opened the desktop
    app, selected the local Codex workflow and created a project. They requested
    migration of the whole chat context so development can continue without returning.
+
+## Mac verification · 21 December 2026
+
+The local Mac validation supersedes the earlier installation blocker. See PROJECT_STATE.md and reports/VALIDATION.md. Resume with selection and approval of the first model artifact before downloading weights.
