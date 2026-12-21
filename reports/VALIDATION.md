@@ -24,3 +24,7 @@ uses a mock. It cannot certify a particular machine. See tests.txt for the rerun
 ## Mac verification · 21 December 2026
 
 All 44 offline tests passed on Darwin arm64 with Python 3.14.7. The release scan passed on 26 files. The dry run returned six fictional stories and two reserve entries with release blocked. No real inference was exercised.
+
+## Local model check · 21 December 2026
+
+Ollama 0.40.17 served both Q4_K_M tags on loopback. On a fictional release of Finch offline editor 2.7, qwen3:8b drafted one accurate sentence. qwen3:4b exceeded the 80-token cap on plain extraction. On retry with a JSON schema, its parsed result exactly matched the expected version. The tests used sequential requests, 2048-token contexts, temperature zero and immediate unloading. This single fixture does not establish editorial quality.
