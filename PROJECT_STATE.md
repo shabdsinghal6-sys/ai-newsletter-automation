@@ -10,14 +10,16 @@ background configuration and delivery are outside this build. No publication is 
 
 The supplied execution plan was reviewed. The development environment has Python,
 SQLite and Git. The offline probe ran on Linux. Environment reports stay local.
-The production check is open until the owner runs doctor.py on macOS and local model
-availability, memory pressure and power conditions are verified. No inference was run.
+The owner ran doctor.py on the target Mac and supplied the result. Offline prerequisites
+passed. The local inference CLI was not found on PATH. Check the existing application,
+loopback service and model inventory before considering installation. Model availability,
+memory pressure and power conditions are still unverified. No inference was run.
 
 ## Development checkpoint 0.1.1
 
 | Stage | Evidence available | Production gate outstanding |
 | --- | --- | --- |
-| 1 | Linux runtime and SQLite probe, requirements review | Mac diagnostic and existing model inventory |
+| 1 | Linux probe and owner-provided Mac prerequisite check passed | Existing model inventory, memory pressure and power conditions |
 | 2 | Private GitHub, main branch, design, initial review | Ongoing review of future changes |
 | 3 | Offline registry, 21 fixture rows, ranking and previous-event exclusion | Approved live sources, permitted access, network controls and real dates |
 | 4 | Scripted routing, schema rejection, escalation | Commercial licence check for exact weights, matched article benchmarks, memory and heat |
@@ -36,8 +38,9 @@ The old ZIP is an earlier checkpoint. Use GitHub main for current files.
 
 ## Next steps in order
 
-1. Confirm the owner's Mac diagnostic. Check installed local models separately without
-   disclosing paths or secrets. Verify the target hardware before any installation.
+1. Check the existing local inference installation and model inventory without disclosing
+   private paths or secrets. Verify memory pressure and power conditions. Request approval
+   before any installation, downloads or system changes.
 2. Request approval for a narrow source trial after reviewing usage rights, licensing,
    privacy and editorial attribution for each source. No article downloads so far.
 3. Keep automatic delivery outside Phase 1. Record errors, rejected stories, edits,
