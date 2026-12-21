@@ -96,3 +96,7 @@ Seven official release notes (PyTorch, vLLM, Diffusers, ONNX Runtime, Anthropic 
 ## Seven-source full-length rerun · 21 December 2026
 
 Completed a seven-source baseline rerun on the Mac using Qwen3 4B and 8B via local Ollama. The 817-word raw draft missed length and factual acceptance. Independent claim review and editing produced a seven-story, 1,121-word edition (5.6 minutes at 200 words/minute) in ignored runtime/field-edition-rerun. See reports/VALIDATION.md. Review the private edition before any approval; no recurring collection or publication was enabled.
+
+## Standalone Qwen3 full-length rerun · 21 December 2026
+
+The private cached-release trial now has a standalone llama.cpp path on the Mac with local Qwen3 4B and 8B GGUF copies. The repeatable command is in README.md. The same seven sources produced a 1,285-word assembled raw draft and a 1,248-word reviewed draft with eleven source-checked factual sentences. Both live under ignored runtime/field-edition-qwen-direct. The trial uses locked factual coverage and model-written exercises. The existing Ollama service is optional for this path. See reports/VALIDATION.md for runtime evidence, editorial changes and remaining boundaries. Owner editorial approval remains pending.
