@@ -51,6 +51,14 @@ class ReleaseCollection(unittest.TestCase):
         selected,_=ranked_pages(pages(pytorch=[changed]),NOW,previous=pages(pytorch=[old]))
         self.assertEqual(selected[0]['release'],changed)
 
+    def test_published_release_is_filtered_before_project_limit(self):
+        published=release('pytorch','v2.0')
+        alternative=release('pytorch','v1.0',age=2,body=OTHER)
+        selected,rejected=ranked_pages(pages(pytorch=[published,alternative]),NOW,
+                                       published={published['html_url']})
+        self.assertEqual(selected[0]['release'],alternative)
+        self.assertEqual(rejected,{'already_published':1})
+
     def test_repeat_passes_cached_validators_and_failed_batch_is_not_committed(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)
