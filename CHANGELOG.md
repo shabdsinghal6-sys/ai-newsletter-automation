@@ -25,3 +25,7 @@
 ## Cached multi-release rerun
 
 The cached-release CLI now enforces four unique selections per release, filters contributor credits before inference, derives title dates from UTC metadata and separates internal references from reader exports. The same-note Mac rerun passed these four checks. Keep the resulting edition on hold pending claim-level support and editorial review. See reports/VALIDATION.md.
+
+## Claim-level review gate
+
+The cached release trial now stages raw model drafts separately and exports reader copy only from an independently reviewed claim ledger. The same-note Mac rerun and source checks are recorded in reports/VALIDATION.md. Keep the short private edition on hold for owner review.
