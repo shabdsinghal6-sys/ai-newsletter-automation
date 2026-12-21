@@ -58,3 +58,26 @@ still exist after a failed run. The initial fixture has 285 words including labe
   extracted folder. For current development use the private GitHub main branch. For rollback, inspect
   earlier commits with `git log --oneline` and use a fresh worktree at a reviewed commit.
 - Read PROJECT_STATE.md and SECURITY.md before further work. No public deployment.
+
+## Rerun the private edition with llama.cpp
+
+The standalone Qwen3 path accepts a local `llama-server` executable and two local
+GGUF files. Use the same verified claim ledger and source snapshots as the previous
+trial. The command starts a temporary loopback server for 4B extraction, shuts it
+down, then starts and stops a separate server for 8B drafting. Model weights,
+binaries, input notes, and drafts belong in the ignored runtime folder.
+
+From the project directory on the configured Mac, choose a new output folder for
+each run.
+
+```sh
+umask 077
+python3 -B -m newsletter.grounded_field_trial \
+  runtime/field-edition runtime/field-edition-rerun runtime/field-edition-next \
+  runtime/llama-b13368/llama-b13368/llama-server \
+  runtime/local-weights/qwen3-4b.gguf runtime/local-weights/qwen3-8b.gguf
+```
+
+The run cross-checks the previously reviewed facts and uses 8B to draft the
+practical exercises. Review the complete output before any editorial approval.
+See the handoff and validation report for the actual Mac results.
