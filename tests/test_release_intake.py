@@ -37,6 +37,15 @@ class ReleaseIntake(unittest.TestCase):
             atomic(decision,dump(form|{'status':'reviewed','intake_digest':'stale'}))
             with self.assertRaisesRegex(ValueError, 'editor must review'):
                 review_sources(root,decision)
+            first=next(iter(entries))
+            entries[first]['blocked_indices']=[1]
+            atomic(root/'intake.json',dump(proposal))
+            atomic(decision,dump(form|{'status':'reviewed','intake_digest':digest(dump(proposal))}))
+            with self.assertRaisesRegex(ValueError, 'suppressed duplicate'):
+                review_sources(root,decision)
+            self.assertFalse((root/'baseline').exists())
+            entries[first].pop('blocked_indices')
+            atomic(root/'intake.json',dump(proposal))
             atomic(decision,dump(form|{'status':'reviewed'}))
             self.assertEqual(review_sources(root,decision)['claims'],5)
             baseline=load(root/'baseline/claim-review.json')
