@@ -144,3 +144,34 @@ model processes stopped, and release_allowed remained false. The prior private
 exports also verified. All 59 automated tests and the release audit passed.
 The local output is runtime/private-editions/mac-ranked-review. Raw pages and
 review material are in ignored runtime folders.
+
+## Semantic duplicate and publication history validation
+
+Used the existing 45-day Mac batch from the same seven approved sources and
+a separate synthetic publication-history database. The default history was
+untouched and there was no delivery. Default ranking retained seven projects.
+The test history excluded two exact eligible release rows, removing one project
+from the ranked shortlist. Qwen3 4B then suppressed a selected OpenAI SDK change
+as a paraphrase of a simulated earlier publication, leaving five projects.
+
+On initial probes, issue/commit citation formatting and cross-repository framing
+caused the conservative comparator to retain some known repetitions. The final
+comparator checks both orders, strips citation formatting and uses the named
+upstream product for cross-source comparisons. A standalone 4B probe matched a
+synthetic cross-source paraphrase and retained a distinct, closely related
+Diffusers change. The final intake exactly reproduced the decisions used for
+the edition. The algorithm uses a bounded term shortlist and recent-history
+window, so this does not establish recall for all paraphrases.
+
+A separate isolated rehearsal recorded seven URLs from an integrity-verified
+private export and added zero on repeat. Tests covered already-published
+filtering before the per-project limit, missing and stale review decisions,
+history changes after intake, attempts to reinstate a suppressed passage, and
+semantic disagreement. The adaptive five-story length budget met the existing
+edition-level word gate after the initial per-story budget blocked a short
+exercise. On the Mac, Qwen3 4B mapped five checked claims and Qwen3 8B drafted
+a 1,045-word edition. Independent review produced a 1,102-word private preview
+(5.5 minutes at 200 words/minute). SQL export verification and all 64 tests
+passed, as did the release audit. Both model servers shut down and
+release_allowed stayed false. See runtime/private-editions/mac-history-review
+and the ignored release intake and test history directories.
