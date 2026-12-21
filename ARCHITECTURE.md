@@ -56,3 +56,17 @@ without treating a previous collection as a published edition.
 The intake asks Qwen3 4B to propose passage indices from the ranked releases.
 An independent source review chooses facts and cites exact excerpts before
 preparing the private baseline. The drafting and export review remain separate.
+
+## Semantic and historical suppression
+
+The private publication database records verified edition source URLs and factual
+summaries only after an explicit publication record command. Ranking excludes
+recorded release URLs before enforcing one release per project. Intake compares
+shortlisted 4B suggestions against prior retained suggestions and summaries
+from a bounded recent publication window. The same local 4B model checks both
+comparison orders. It cannot publish, write records, or approve claims.
+
+Suppression decisions and the publication URL-set fingerprint travel with
+the intake. Source review protects against reinstating suppressed passages.
+Drafting and export check that the history snapshot behind a ranked intake is
+still current. Synthetic and live publication histories use separate paths.
