@@ -108,3 +108,8 @@ python3 -B -m newsletter private-verify mac-private-example
 Open the HTML, text or JSON in the exported version's `preview` folder under
 `edition/outputs`. Evidence and QA are in `internal`. The private draft stays
 on hold until the review file matches it, and export keeps publication disabled.
+
+To test another approved batch, pass the matching `--cache` and `--baseline`
+directories to both `private-draft` and `private-export`. The checked baseline
+can include an `exercise_topic` on each story to guide 8B for a different
+release. It is checked as part of the staged draft along with the locked claims.
