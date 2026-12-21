@@ -62,3 +62,12 @@ outside the collector. Only whitelisted release fields are saved. Limits and rej
 are enforced before source data is passed to a model or shown in a preview.
 Ranking and reviewed export are local. Exact release identity, excerpts and
 the intake review digest are checked before the source ledger is created.
+
+## History and semantic filter
+
+Published records, ranked notes and model suggestions stay local. The bounded
+semantic comparison strips release-note citation formatting and uses structured
+responses with agreement in both orders before suppressing a suggestion. It is
+a coverage filter and cannot certify facts. An independent claim review and final
+editorial decision still gate preview export. No draft, test fixture, or local
+preview records itself as published.
