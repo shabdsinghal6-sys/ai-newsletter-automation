@@ -64,3 +64,7 @@ and local next steps. These files preserve project continuity without a raw tran
    editions with no unsupported significant claims, no critical findings, complete
    evidence coverage, no missed deadlines and a demonstrated recovery drill. Meeting
    those targets never changes the approval requirement automatically.
+
+## Mac verification · 21 December 2026
+
+The Mac passes the offline prerequisites and regression suite. Ollama 0.40.17 responds on IPv4 loopback only and lists zero installed models. Model benchmarking awaits approval for a specific download. The local working snapshot was recovered through the private GitHub connector. Native Git clone still requires local authentication.
