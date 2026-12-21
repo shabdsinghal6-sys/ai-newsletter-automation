@@ -68,3 +68,7 @@ and local next steps. These files preserve project continuity without a raw tran
 ## Mac verification · 21 December 2026
 
 The Mac passes the offline prerequisites and regression suite. Ollama 0.40.17 responds on IPv4 loopback only and lists zero installed models. Model benchmarking awaits approval for a specific download. The local working snapshot was recovered through the private GitHub connector. Native Git clone still requires local authentication.
+
+## Local model check · 21 December 2026
+
+The owner selected Qwen3 8B for primary drafting and 4B for smaller tasks. Both local tags passed a role-specific synthetic inference check, with structured output required for the successful 4B extraction. Real-article benchmarking and integration into the production path remain pending.
