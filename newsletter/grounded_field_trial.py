@@ -6,12 +6,22 @@ import re
 
 from .local_llama import CompletionError, model_server
 from .release_trial import INTEGER, INTERNAL, STRING, array, obj
+from .research import load
 
 MIN_EDITION_WORDS = 1000
 MAX_EDITION_WORDS = 1400
 ACTION = re.compile(r'^(?:Choose|Pick|Create|Prepare|Record|Save|Write|Run|Compare|Check|'
                     r'Inspect|Review|Repeat|Keep|Set|Use|Start|Build|Test|Measure|'
-                    r'Document|List|Capture|Identify|Define|Try|Collect|Note)\b', re.I)
+                    r'Document|List|Capture|Identify|Define|Try|Collect|Note|Time|Interrupt)\b', re.I)
+REPOSITORIES = {
+    'pytorch': 'pytorch/pytorch',
+    'vllm': 'vllm-project/vllm',
+    'diffusers': 'huggingface/diffusers',
+    'onnxruntime': 'microsoft/onnxruntime',
+    'anthropic-sdk-python': 'anthropics/anthropic-sdk-python',
+    'openai-python': 'openai/openai-python',
+    'transformers': 'huggingface/transformers',
+}
 EXPERIMENTS = {
     'pytorch': 'Plan a regression test for migrating an existing serialized model. Compare a known-good baseline and a documented replacement, without naming APIs.',
     'vllm': 'Compare a known-good serving container with an upgrade image and inspect the actual runtime dependencies. Avoid assuming any supported configuration.',
@@ -28,10 +38,6 @@ def words(text):
     return len(re.findall(r"\b\w+(?:[.'’-]\w+)*\b", text))
 
 
-def load(path):
-    return json.loads(path.read_text())
-
-
 def save(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
 
@@ -45,7 +51,11 @@ def checked_sources(cache, baseline):
         key = story['project']
         details = evidence[key]
         release = load(cache / (key + '.json'))
-        if (release['draft'] or release['prerelease'] or story['url'] != details['url']
+        tag = details['tag']
+        expected_url = 'https://github.com/' + REPOSITORIES[key] + '/releases/tag/' + tag
+        if (not re.fullmatch(r'v?[0-9]+(?:\.[0-9]+){1,3}', tag)
+                or details['url'] != expected_url
+                or release['draft'] or release['prerelease'] or story['url'] != details['url']
                 or release['html_url'] != details['url'] or release['tag_name'] != details['tag']
                 or release['published_at'][:10] != details['day']):
             raise ValueError(f'release identity changed: {key}')
@@ -139,11 +149,18 @@ def draft_exercise(generate, story, output):
     raise ValueError(f'draft did not meet the structure and length gate: {key}')
 
 
+def edition_metadata():
+    return dict(
+        title='Seven changes worth testing in your AI developer stack',
+        intro=('A model upgrade can change what your application loads, what its container expects, '
+               'or what a tool result contains. These seven official releases give you concrete checks '
+               'to run before you upgrade. The exercises are proposed tests, with outcomes for you to measure.'),
+    )
+
+
 def render(stories, coverage):
-    title = 'Seven changes worth testing in your AI developer stack'
-    intro = ('A model upgrade can change what your application loads, what its container expects, '
-             'or what a tool result contains. These seven official releases give you concrete checks '
-             'to run before you upgrade. The exercises are proposed tests, with outcomes for you to measure.')
+    edition = edition_metadata()
+    title, intro = edition['title'], edition['intro']
     blocks = [f'# {title}', f'*Private retrospective · {coverage["first"]} to {coverage["last"]}*', intro]
     count = words(title + ' ' + intro)
     for story in stories:
@@ -177,6 +194,7 @@ def run(cache, baseline, output, binary, small, large):
     save(output/'draft-ledger.json', ledger)
     (output/'raw-draft.md').write_text(markdown)
     print(f'Completed seven stories, {count} words, both model processes stopped', flush=True)
+    return ledger
 
 
 if __name__ == '__main__':
