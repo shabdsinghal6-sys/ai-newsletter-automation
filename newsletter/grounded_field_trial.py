@@ -113,16 +113,16 @@ def acceptable_steps(steps):
             and len({step.lower() for step in steps}) == len(steps))
 
 
-def draft_exercise(generate, story, output, story_count=7):
+def draft_exercise(generate, story, output, story_count=7, minimum=None):
     key = story['project']
     topic = story.get('exercise_topic', EXPERIMENTS[key])
-    lead = words(story['heading'] + ' ' + ' '.join(claim['sentence'] for claim in story['claims']))
+    lead = story_words(story)
     rules = ('Start every action with a verb such as Choose, Prepare, Record, Run, Compare, Check, '
              'or Document, and end it with a period. Use no versions, claims about products, predicted '
              'results, links, commands or Markdown. Use only documented configurations. ')
     steps = []
     seen = set()
-    minimum = (987 + story_count-1)//story_count
+    minimum = (987 + story_count-1)//story_count if minimum is None else minimum
     maximum = 1337//story_count
     for attempt in range(5):
         size = (11 if story_count == 7 else 14) if not steps else 3
@@ -152,6 +152,11 @@ def draft_exercise(generate, story, output, story_count=7):
         if acceptable_steps(steps) and minimum <= count <= maximum:
             return steps
     raise ValueError(f'draft did not meet the structure and length gate: {key}')
+
+
+def story_words(story):
+    return words(' '.join([story['heading'], *(claim['sentence'] for claim in story['claims']),
+                           *story.get('steps',[])]))
 
 
 def edition_metadata(story_count=7):
@@ -194,9 +199,16 @@ def run(cache, baseline, output, binary, small, large):
             story['extraction'] = extract(generate, story, evidence[key]['passages'])
             print('4B extracted', key, story['extraction'], flush=True)
     save(output/'evidence.json', evidence)
+    count = words(' '.join(edition_metadata(len(stories)).values()))
     with model_server(binary, large, output/'8b.log') as generate:
-        for story in stories:
-            story['steps'] = draft_exercise(generate, story, output, len(stories))
+        for index, story in enumerate(stories):
+            remaining = len(stories)-index
+            minimum = None
+            if len(stories) < 7:
+                needed = MIN_EDITION_WORDS-count
+                minimum = max(141, (needed+remaining-1)//remaining)
+            story['steps'] = draft_exercise(generate, story, output, len(stories), minimum)
+            count += story_words(story)
             print('8B drafted', story['project'], flush=True)
     markdown, count = render(stories, ledger['coverage'])
     ledger.update(raw_words=count, release_allowed=False, inference_backend='llama.cpp')
