@@ -115,3 +115,32 @@ links point to the intended notes, files are owner-only, and both model processe
 shut down. The offline test suite passed 54 tests and the release audit passed.
 The private edition and review materials are under
 runtime/private-editions/fresh-source-test. Publication stays disabled.
+
+## Repeatable seven-source collection and ranked Mac edition
+
+The bounded collector fetched one public release-list page from each approved
+repository into the private Mac workspace. A second run sent cached ETags and
+received seven HTTP 304 responses. Ranking the repeat against the first batch
+at 45 days suppressed 29 unchanged eligible release records and returned zero
+candidates. Tests exercised malformed identity, prereleases, future timestamps,
+the exact freshness boundary, repeated and conflicting tags, cross-source exact
+content duplicates, revised notes, ranking stability, and interrupted collection.
+
+On the first batch, the default seven-day window found three eligible projects.
+An explicit 45-day retrospective retained seven, skipped 22 stale records and
+ranked the selected releases by recency and substance. Qwen3 4B proposed excerpts
+for each ranked release. Pending source review did not create a claim baseline.
+The first drafting attempt stopped on claim mapping with the full candidate
+pool. Using only editor-cited passages isolated the remaining disagreement over
+a redundant Transformers reference. The editor narrowed that claim to a single
+directly supporting passage. Both gates stayed in effect.
+
+The final Mac run mapped eight claims with Qwen3 4B and drafted exercises with
+Qwen3 8B through standalone llama.cpp. The raw edition had 1,231 words. A pending
+review and a wrong draft digest each blocked export. The final independently
+reviewed preview had seven stories, eight checked claims and 1,259 words
+(6.3 minutes at 200 words/minute). The SQLite export verification passed, both
+model processes stopped, and release_allowed remained false. The prior private
+exports also verified. All 59 automated tests and the release audit passed.
+The local output is runtime/private-editions/mac-ranked-review. Raw pages and
+review material are in ignored runtime folders.
