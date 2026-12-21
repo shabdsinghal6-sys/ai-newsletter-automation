@@ -240,3 +240,21 @@ from editor-curated evidence. Later gates include model license and representati
 quality and resource benchmarks, a macOS schedule with missed-run recovery and
 rolling reserve, a production recovery exercise, and the four owner-reviewed
 editions required by the plan. Automatic publication is outside Phase 1.
+
+## Repeatable collection and ranked intake
+
+The seven approved GitHub Releases feeds have explicit collect, rank, extract
+and source-review commands in README.md. The collector snapshots bounded pages,
+reuses validated cached responses, and leaves the prior complete batch in place
+on a failed collection. Ranking applies a UTC freshness window, exact identity
+and content deduplication, an optional prior-batch comparison, and deterministic
+recency and substance scores. Actual publication history and semantic
+cross-source deduplication remain separate work.
+
+The Mac test found three projects within seven days and used a labeled 45-day
+retrospective for full edition validation. All seven conditional requests
+returned 304. A comparison against the prior batch returned no unchanged
+candidates. The 4B and 8B workflow produced a reviewed, SQLite-verified
+seven-story private edition with eight checked claims and 1,259 words. The
+claim review and final editorial review remain required. See reports/VALIDATION.md.
+Recurring scheduling, buffer freshness, and delivery remain outside this change.
