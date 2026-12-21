@@ -10,6 +10,7 @@ from pathlib import Path
 from .editorial import draft, render
 from .research import ROOT, KEY, MAX_AGE, load, rank
 from .private_edition import draft_job, export_job, verify_job
+from .publication_history import check_baseline_history, read_history, record_publication
 from .release_collection import DEFAULT_AGE, collect, ranked_snapshot
 from .release_intake import review_sources, stage_intake
 from .schedule import slots
@@ -108,6 +109,13 @@ def main():
     sources.add_argument('job', metavar='intake')
     sources.add_argument('--review', type=Path, required=True)
 
+    publication = commands.add_parser('record-publication', help='Record an externally published, verified edition')
+    publication.add_argument('job')
+    publication.add_argument('--version', required=True, type=int)
+    publication.add_argument('--published-at', required=True, help='ISO timestamp with timezone')
+    for command in (ranker, extractor, sources, draft_parser, export_parser, publication):
+        command.add_argument('--publication-history', type=Path, default=runtime/'publication-history.sqlite3')
+
     args = parser.parse_args()
     os.umask(0o077)
     try:
@@ -125,28 +133,37 @@ def main():
             previous = batches/since if since else None
             parent = runtime/'private-editions'
             job = parent/args.job
+            history_path = getattr(args, 'publication_history', None)
+            now = datetime.now(timezone.utc)
             if args.command == 'collect-releases':
                 folder(runtime)
                 with lock(batches):
                     result = collect(batches, args.job, datetime.now(timezone.utc))
             elif args.command == 'rank-releases':
-                _, result = ranked_snapshot(batches/args.job, args.max_age_days, previous)
+                published, _ = read_history(history_path, now)
+                _, result = ranked_snapshot(batches/args.job, args.max_age_days, previous, published)
+            elif args.command == 'record-publication':
+                with lock(parent):
+                    result = record_publication(history_path, job, args.version, args.published_at, now)
             elif args.command in ('extract-releases', 'review-sources'):
                 intake = folder(runtime/'release-intakes')/args.job
                 with lock(parent):
+                    published, recent = read_history(history_path, now)
                     if args.command == 'extract-releases':
                         if not KEY.fullmatch(args.batch):
                             parser.error('invalid collection batch name')
                         result = stage_intake(batches/args.batch, intake, args.max_age_days,
-                                              args.server, args.small, previous)
+                                              args.server, args.small, previous, published, recent)
                     else:
-                        result = review_sources(intake, args.review)
+                        result = review_sources(intake, args.review, published)
             elif args.command == 'private-verify':
                 private(parent, True)
                 result = verify_job(job)
             else:
                 folder(runtime)
                 with lock(parent):
+                    published, _ = read_history(history_path, now)
+                    check_baseline_history(args.baseline, published)
                     if args.command == 'private-draft':
                         result = draft_job(job, args.cache, args.baseline, args.server, args.small, args.large)
                     else:
