@@ -64,3 +64,21 @@ The raw draft, reviewed edition, claim ledger and source passages remain in igno
 Reran the same seven official release snapshots from the full-length baseline. There was no new source retrieval. Verified the official Apple Silicon llama.cpp b13368 archive against its GitHub release SHA-256, and copied both existing Q4_K_M GGUF files into project-local storage with matching model digests. Standalone llama.cpp ran the models through separate authenticated IPv4 loopback listeners on the Mac. The program stopped the 4B server before starting 8B and stopped 8B before export. No requests went to the Ollama API and the existing Ollama service was not altered. The app, archive, and weights are not deployed or tracked by Git. Upstream binary: https://github.com/ggml-org/llama.cpp/releases/tag/b13368 .
 
 Qwen3 4B mapped the eleven previously reviewed claims to passages from the same notes. Release identity and exact passage text were compared with cached originals. Qwen3 8B wrote the exercises in seven sections. The assembler supplied the factual release sentences from the reviewed ledger so the draft could not paraphrase them into unsupported coverage claims. Bounded drafting retries and edition word-count checks were exercised. The assembled raw draft was 1,285 words (6.4 minutes at 200 words/minute). Verified all eleven factual sentences, seven headings, and UTC date range. Reviewed the exercises independently and adjusted practical methodology, including measuring ONNX session initialization rather than boot, testing stream consumers separately, and keeping the Transformers quantization settings fixed across package versions. The reviewed edition was 1,248 words (6.2 minutes). Both drafts, evidence and review ledger are private under runtime/field-edition-qwen-direct. All 51 tests and the release audit passed. This covers drafting around pre-reviewed facts; free-form factual drafting and unattended publishing remain unverified.
+
+## End-to-end private pipeline on the Mac
+
+The main CLI ran the same seven cached releases through standalone llama.cpp.
+Qwen3 4B matched all eleven required claim references. Qwen3 8B drafted exercises
+for all seven stories. The staged draft was 1,285 words, and both llama.cpp model
+processes shut down. The draft, cached evidence and claim mappings matched the
+previous independently reviewed run. After rechecking the inputs and exact draft,
+the editorial exercise revisions were applied to the current review digest.
+
+Pending and stale review files were rejected without creating an edition store.
+The reviewed run exported HTML, text and JSON with 1,248 reader words (6.2 minutes
+at 200 words/minute). Read-only verification matched all six preview and internal
+files against the SQLite snapshot and completion marker. HTML contained seven
+approved source links and omitted internal evidence references. The snapshot
+kept release_allowed false. All 53 automated tests and the release audit passed.
+No source fetch or Ollama inference was used. Private Mac output remains under
+runtime/private-editions/mac-pipeline-test.
