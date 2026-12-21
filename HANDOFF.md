@@ -180,3 +180,7 @@ The local Mac validation supersedes the earlier installation blocker. See PROJEC
 ## Local model check · 21 December 2026
 
 Both requested models are installed and exercised locally. Use qwen3:8b (digest prefix 500a1f067a9f) for drafting and qwen3:4b (359d7dd4bcda) for smaller tasks. See reports/VALIDATION.md for the 4B output-format failure and successful structured retry. The demo still uses scripted routing. Next gate is a bounded real-source trial with source access review and owner approval before collection.
+
+## One-release trial checkpoint
+
+Completed the owner-approved private Ollama release trial. Qwen3 4B extracted verified fields and Qwen3 8B drafted one factually supported sentence with a minor readability issue. See reports/VALIDATION.md for the source, checks and limits. Recurring collection and publication remain gated.
