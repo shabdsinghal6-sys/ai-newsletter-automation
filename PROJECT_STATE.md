@@ -150,3 +150,17 @@ candidates. The 4B and 8B workflow produced a reviewed, SQLite-verified
 seven-story private edition with eight checked claims and 1,259 words. The
 claim review and final editorial review remain required. See reports/VALIDATION.md.
 Recurring scheduling, buffer freshness, and delivery remain outside this change.
+
+## Semantic duplicate and publication history filtering
+
+The seven-source workflow now checks an owner-confirmed local publication
+history and compares 4B evidence suggestions against shortlisted changes.
+It keeps uncertain matches in review and rejects decisions based on a stale
+history snapshot. Private previews do not enter publication history. See README.md
+for the explicit record-publication command and the isolated test history option.
+
+On the Mac, an isolated history filtered an exact release and a differently worded
+previously covered change. Local 4B extraction and 8B drafting produced a
+five-story private edition with five source-checked claims and 1,102 words after
+review. SQLite verification, the release audit and all 64 tests passed. No
+actual publication history was created or updated. See reports/VALIDATION.md.
