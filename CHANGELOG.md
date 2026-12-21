@@ -21,3 +21,7 @@
 - Added project-scoped agent instructions, permission ledger, and continuation handoff.
 - Updated the checkpoint for local Mac verification and Permission 004.
 - No software or model installation has been verified, and no runtime logic changed.
+
+## Cached multi-release rerun
+
+The cached-release CLI now enforces four unique selections per release, filters contributor credits before inference, derives title dates from UTC metadata and separates internal references from reader exports. The same-note Mac rerun passed these four checks. Keep the resulting edition on hold pending claim-level support and editorial review. See reports/VALIDATION.md.
