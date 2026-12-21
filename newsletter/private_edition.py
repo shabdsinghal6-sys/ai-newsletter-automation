@@ -71,10 +71,12 @@ def export_job(job, cache, baseline, review_path):
     decision = local_json(review_path)
     stories = reviewed_stories(draft, decision)
     _, count = grounded.render(stories, draft['coverage'])
-    issue = dict(grounded.edition_metadata(),
+    issue = dict(grounded.edition_metadata(len(stories)),
                  banner='PRIVATE REVIEW COPY · DO NOT SEND',
-                 subject='[Private review] Seven changes worth testing',
-                 preview='Seven source-checked releases and practical exercises.',
+                 subject=('[Private review] Seven changes worth testing' if len(stories)==7
+                          else '[Private review] AI developer release notes'),
+                 preview=('Seven source-checked releases and practical exercises.' if len(stories)==7
+                          else 'Source-checked releases and practical exercises.'),
                  coverage=draft['coverage'], stories=[
                      dict(title=story['heading'], label='Release notes',
                           fact=' '.join(claim['sentence'] for claim in story['claims']),
