@@ -39,3 +39,11 @@ Keep the fixture and cached-release workflows under the same CLI. Use separate
 per-job private stores for reviewed editions. Share the existing snapshot,
 rendering and integrity-verification code. A first-pass draft remains available
 for review, and an explicit decision bound to its digest gates preview export.
+
+## Collection and ranking scope
+
+Use an explicit seven-source GitHub Releases snapshot, eligibility and ranking
+stage. Keep the standard freshness window at seven days and require an explicit
+wider window for retrospectives. Provide previous-batch suppression as a
+comparison only. An earlier collection does not grant publication status.
+Keep model passage suggestions and both editor decisions in the local workflow.
