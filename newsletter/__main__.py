@@ -1,4 +1,4 @@
-"""Run with python3 -B -m newsletter demo [--dry-run]."""
+"""Run the newsletter pipeline with python3 -B -m newsletter --help."""
 import argparse
 import fcntl
 import os
@@ -6,8 +6,10 @@ import sqlite3
 import sys
 from contextlib import contextmanager
 from datetime import datetime
+from pathlib import Path
 from .editorial import draft, render
-from .research import ROOT, MAX_AGE, load, rank
+from .research import ROOT, KEY, MAX_AGE, load, rank
+from .private_edition import draft_job, export_job, verify_job
 from .schedule import slots
 from .storage import store, save, export, dump, folder, private, verify_latest
 
@@ -67,20 +69,52 @@ def run(root):
 
 
 def main():
-    parser=argparse.ArgumentParser(description='Fictional data only. No delivery.')
-    parser.add_argument('command',choices=['demo', 'verify'])
-    parser.add_argument('--dry-run',action='store_true')
-    args=parser.parse_args()
+    parser = argparse.ArgumentParser(description='Generate or verify local newsletter previews.')
+    commands = parser.add_subparsers(dest='command', required=True)
+    demo = commands.add_parser('demo', help='Run the fictional fixture pipeline')
+    demo.add_argument('--dry-run', action='store_true')
+    commands.add_parser('verify', help='Verify the most recent fictional demo export')
+
+    runtime = ROOT/'runtime'
+    draft_parser = commands.add_parser('private-draft', help='Draft from the cached releases using local Qwen3')
+    export_parser = commands.add_parser('private-export', help='Export a reviewed private draft')
+    verify_parser = commands.add_parser('private-verify', help='Verify a private export against its database')
+    for command in (draft_parser, export_parser, verify_parser):
+        command.add_argument('job', help='A short job name, such as mac-private-test')
+    for command in (draft_parser, export_parser):
+        command.add_argument('--cache', type=Path, default=runtime/'field-edition')
+        command.add_argument('--baseline', type=Path, default=runtime/'field-edition-rerun')
+    draft_parser.add_argument('--server', type=Path, default=runtime/'llama-b13368/llama-b13368/llama-server')
+    draft_parser.add_argument('--small', type=Path, default=runtime/'local-weights/qwen3-4b.gguf')
+    draft_parser.add_argument('--large', type=Path, default=runtime/'local-weights/qwen3-8b.gguf')
+    export_parser.add_argument('--review', type=Path, required=True)
+
+    args = parser.parse_args()
     os.umask(0o077)
     try:
         if args.command == 'verify':
-            if args.dry_run:
-                parser.error('use --dry-run with demo only')
-            print(dump(verify_latest(ROOT / 'runtime')))
+            result = verify_latest(runtime)
+        elif args.command == 'demo':
+            result = run(None if args.dry_run else runtime)
         else:
-            print(dump(run(None if args.dry_run else ROOT/'runtime')))
-    except (OSError,ValueError,TypeError,KeyError,sqlite3.Error,RecursionError,OverflowError) as exc:
-        print('BLOCKED / '+type(exc).__name__+' / check fixtures and private storage',file=sys.stderr)
+            if not KEY.fullmatch(args.job):
+                parser.error('use lowercase letters, digits and hyphens for the job name')
+            parent = runtime/'private-editions'
+            job = parent/args.job
+            if args.command == 'private-verify':
+                private(parent, True)
+                result = verify_job(job)
+            else:
+                folder(runtime)
+                with lock(parent):
+                    if args.command == 'private-draft':
+                        result = draft_job(job, args.cache, args.baseline, args.server, args.small, args.large)
+                    else:
+                        result = export_job(job, args.cache, args.baseline, args.review)
+        print(dump(result))
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError, sqlite3.Error,
+            RecursionError, OverflowError) as exc:
+        print('BLOCKED / '+type(exc).__name__+' / check inputs, review status and private storage', file=sys.stderr)
         return 1
     return 0
 
