@@ -34,7 +34,8 @@ def verify_draft(job, cache, baseline):
             or len(draft['stories']) != len(reference['stories'])):
         raise ValueError('invalid staged edition')
     for story, expected in zip(draft['stories'], reference['stories'], strict=True):
-        if any(story[field] != expected[field] for field in ('project', 'heading', 'claims', 'url')):
+        if any(story.get(field) != expected.get(field)
+               for field in ('project', 'heading', 'claims', 'url', 'exercise_topic')):
             raise ValueError('reviewed facts changed')
         passages = evidence[story['project']]['passages']
         refs = story['extraction']
