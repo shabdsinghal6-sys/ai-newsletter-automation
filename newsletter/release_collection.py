@@ -165,7 +165,7 @@ def candidate_passages(body):
     return sorted(eligible.values(), key=lambda item: -item[0])[:8]
 
 
-def ranked_pages(pages, as_of, days=DEFAULT_AGE, previous=None):
+def ranked_pages(pages, as_of, days=DEFAULT_AGE, previous=None, published=()):
     if as_of.tzinfo is None or not 1 <= days <= 60:
         raise ValueError('invalid freshness window')
     counters = Counter()
@@ -193,6 +193,9 @@ def ranked_pages(pages, as_of, days=DEFAULT_AGE, previous=None):
             counters['conflicting_identity'] += len(rows)
             continue
         counters['duplicate_identity'] += len(rows)-1
+        if row['html_url'] in published:
+            counters['already_published'] += 1
+            continue
         if (project, row['tag_name'], digest(normalized(row['body']))) in previous_records:
             counters['unchanged_since_batch'] += 1
             continue
@@ -233,14 +236,14 @@ def saved_batch(batch):
     }
 
 
-def ranked_snapshot(batch, days, previous=None):
+def ranked_snapshot(batch, days, previous=None, published=()):
     as_of, pages = saved_batch(batch)
     old_pages = None
     if previous is not None:
         old_as_of, old_pages = saved_batch(previous)
         if old_as_of >= as_of:
             raise ValueError('comparison batch must be earlier')
-    selected, rejected = ranked_pages(pages, as_of, days, old_pages)
+    selected, rejected = ranked_pages(pages, as_of, days, old_pages, published)
     return selected, dict(batch=batch.name, as_of=as_of.isoformat(), max_age_days=days,
                           since_batch=previous.name if previous else None,
                           eligible=len(selected), rejected=rejected,
