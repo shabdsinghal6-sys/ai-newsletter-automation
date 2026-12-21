@@ -43,3 +43,10 @@ Pending and mismatched review decisions blocked export. The approved private-onl
 review produced a 1,248-word edition and passed export verification. See
 reports/VALIDATION.md. The preview remains subject to owner editorial approval
 before any publication.
+
+## Refreshed-source validation
+
+- Bound optional per-story drafting topics to the independently checked baseline.
+- Re-audited the Mac runtime and verified the old and newly reviewed SQLite exports.
+- Passed the private test on seven previously untested stable notes and kept the
+  review and publication gates in place.
