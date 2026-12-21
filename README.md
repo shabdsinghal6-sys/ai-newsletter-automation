@@ -113,3 +113,44 @@ To test another approved batch, pass the matching `--cache` and `--baseline`
 directories to both `private-draft` and `private-export`. The checked baseline
 can include an `exercise_topic` on each story to guide 8B for a different
 release. It is checked as part of the staged draft along with the locked claims.
+
+## Collect, rank and review the seven approved release feeds
+
+Run these explicit commands from the project directory. Each collection makes up
+to one HTTPS request per approved GitHub repository, keeps only release metadata
+and notes, and reuses cached pages on HTTP 304. The seven-day window is measured
+from the batch's recorded collection time in UTC.
+
+```sh
+python3 -B -m newsletter collect-releases example-batch
+python3 -B -m newsletter rank-releases example-batch
+python3 -B -m newsletter extract-releases example-intake --batch example-batch
+```
+
+Use `--since-batch` with ranking or extraction to skip unchanged notes from an
+explicit earlier batch. This comparison does not treat collection as publication.
+Use `--max-age-days` on ranking or extraction for an intentional retrospective.
+The rank report includes the window, scores, reasons for rejection, and source
+URLs. It ranks releases by recency and substantive change signals and keeps at
+most one per project. Thin results stay eligible for research. A full private
+edition requires at least five independently reviewed source stories.
+
+Review the proposed 4B excerpts and the exact cached notes in
+`runtime/release-intakes/example-intake/`. Copy the source review template to an
+owner-only `source-review.json`. Fill in each reviewed headline, exercise topic,
+and claim with the supporting zero-based passage indices from `intake.json`.
+Remove stories you decline, preserve the intake digest, and change the status to
+`reviewed` after checking the source material. Then run:
+
+```sh
+python3 -B -m newsletter review-sources example-intake \
+  --review runtime/release-intakes/example-intake/source-review.json
+python3 -B -m newsletter private-draft example-edition \
+  --cache runtime/release-intakes/example-intake/cache \
+  --baseline runtime/release-intakes/example-intake/baseline
+```
+
+The draft verifies the curated passages with 4B and uses 8B for the exercises.
+Follow the private export instructions above, passing the same cache and
+baseline paths to `private-export`. The separate final editorial review still
+binds to that specific draft.
