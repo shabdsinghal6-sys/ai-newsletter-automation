@@ -28,8 +28,9 @@ def verify_draft(job, cache, baseline):
     private(job, True)
     draft = local_json(job/'draft-ledger.json')
     evidence, reference = grounded.checked_sources(cache, baseline)
-    if local_json(job/'evidence.json') != evidence or draft['coverage'] != reference['coverage']:
-        raise ValueError('staged evidence or coverage changed')
+    if (local_json(job/'evidence.json') != evidence or draft['coverage'] != reference['coverage']
+            or draft.get('history_key') != reference.get('history_key')):
+        raise ValueError('staged evidence, coverage or history changed')
     if (draft.get('release_allowed') is not False or draft.get('inference_backend') != 'llama.cpp'
             or len(draft['stories']) != len(reference['stories'])):
         raise ValueError('invalid staged edition')
