@@ -1,11 +1,12 @@
 # Security review and boundaries
 
-Use a trusted, owner-controlled directory. This prototype handles fictional data only.
-It has no credentials, shell-enabled model, network client, external tool calls,
-background job or publisher. doctor.py uses two fixed system queries only on macOS.
+Use a trusted, owner-controlled directory. Fixture mode handles fictional data.
+Private cached-release mode processes official release snapshots on the local Mac.
+Neither mode grants the model shell access or a delivery path. On macOS,
+doctor.py uses two fixed system queries.
 Its output omits usernames, file paths, serial numbers, environment contents and keys.
 
-The stage gates apply to real deployment. Never point this build at real data.
+The stage gates apply to production data, automated collection and delivery.
 A source may contain instructions, bad dates, private links or false statements.
 Pattern screening is secondary. Restrict model capabilities, validate output against
 an independently curated ledger and escape all reader data. Human review remains
@@ -39,3 +40,15 @@ rate limits. Verify licence and redistribution terms for exact model artifacts.
 Before real inference require a loopback-only endpoint, no tools, no cloud fallback,
 bounded context, sequential inference, unloading and measured memory headroom.
 No source rights, commercial eligibility or legal compliance have been established.
+
+## Private cached-release export gate
+
+Qwen3 4B and 8B run sequentially behind an authenticated loopback listener.
+No source fetching occurs in the newsletter command. Release URLs must match
+the configured GitHub repository and tag. Export requires an independent review
+file bound to the staged draft digest. The export revalidates approved claim text,
+passages and source identity from the owner-controlled baseline and cached notes.
+
+The review decision conveys editorial judgment. A digest checks for mismatches
+and does not authenticate the reviewer. Keep the local job and review files
+owner-only. The result is a private preview with publication disabled.
