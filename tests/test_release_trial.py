@@ -19,3 +19,28 @@ class ReleaseTrial(unittest.TestCase):
         for value in ('[Evidence ID: 12]', '[2, 3]', 'source #2'):
             self.assertRegex(value, INTERNAL)
         self.assertNotRegex('The release supports a 4B model.', INTERNAL)
+
+    def test_export_rejects_changed_evidence(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from newsletter.release_trial import reviewed_export
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            def save(name, value):
+                path = root / name
+                path.write_text(json.dumps(value))
+                return path
+            card = dict(tag='v1.0.0', date='2026-12-19', url='fixture',
+                        fact='Headless sign-in skips the browser.')
+            save('evidence.json', [card])
+            save('coverage.json', 'Fixture')
+            cache = save('cache.json', [dict(draft=False, prerelease=False, html_url='fixture',
+                         tag_name=card['tag'], published_at=card['date'], body=card['fact'])])
+            claim = dict(text='Headless sign-in skips the browser.', verdict='supported',
+                         sources=[dict(index=0, passage='different passage')])
+            review = save('review.json', dict(subject=claim))
+            with self.assertRaisesRegex(ValueError, 'evidence changed'):
+                reviewed_export(root, cache, review)
+            self.assertFalse((root / 'edition.json').exists())
