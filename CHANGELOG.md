@@ -58,3 +58,11 @@ before any publication.
 - Connected local 4B suggestions to the reviewed claim baseline and existing
   8B draft and final review commands.
 - Verified a seven-source retrospective on the Mac with publication disabled.
+
+## Semantic duplicate and history filtering
+
+- Added local 4B semantic comparison for shortlisted release suggestions and
+  recent publication summaries, with both comparison orders required.
+- Added owner-confirmed publication history and stale-history checks on review
+  and export. Private drafts still do not record a publication.
+- Verified the five-story, claim-reviewed private Mac test and isolated history.
