@@ -110,3 +110,25 @@ Pending and mismatched review decisions blocked export. The approved private-onl
 review produced a 1,248-word edition and passed export verification. See
 reports/VALIDATION.md. The preview remains subject to owner editorial approval
 before any publication.
+
+## Workspace audit and refreshed sources
+
+The Mac runtime, model digests, fixture dry run and prior private export checked
+out. Shared files matched private GitHub main before these changes. The unused
+local trial file is archived under ignored runtime. Native Git authentication
+remains outstanding. The project is a local source snapshot maintained through
+the GitHub connector.
+
+All seven latest release notes were unchanged on refresh. The main CLI passed an
+end-to-end test using the next stable note from each of the same projects. The
+October 27 to December 18 retrospective has seven stories, eleven independently
+checked claims and 1,340 words. The gate blocked pending and stale decisions,
+then read-only verification matched the reviewed export to SQLite. See
+reports/VALIDATION.md for source versions and local paths.
+
+Next up is a bounded repeatable acquisition and ranking workflow with per-source
+permissions, freshness checks, and deduplication. The tested path still starts
+from editor-curated evidence. Later gates include model license and representative
+quality and resource benchmarks, a macOS schedule with missed-run recovery and
+rolling reserve, a production recovery exercise, and the four owner-reviewed
+editions required by the plan. Automatic publication is outside Phase 1.
