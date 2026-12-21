@@ -14,3 +14,10 @@
 - Added calendar, approval and resource simulations, backup and recovery tests.
 - Live collection, inference, deployment and sending remain disabled.
 - Established a separate private GitHub repository and selected main for development.
+
+## Local migration documentation · 2026-12-21
+
+- Preserved the original operating instructions and full Phase 1 plan.
+- Added project-scoped agent instructions, permission ledger, and continuation handoff.
+- Updated the checkpoint for local Mac verification and Permission 004.
+- No software or model installation has been verified, and no runtime logic changed.

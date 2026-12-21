@@ -1,0 +1,174 @@
+# Local Codex continuation and conversation handoff
+
+**Checkpoint:** 21 December 2026, Phase 1 development build 0.1.1.
+
+This file migrates the actionable context of the prior ChatGPT conversation, not its
+literal chat transcript. The full two starting prompts are preserved in
+OPERATING_INSTRUCTIONS.md and PHASE_1_EXECUTION_PLAN.md. Historical personal paths,
+login exchanges, sensitive account material and raw device output were deliberately
+omitted from this repository. The original prompts describe the business and target
+hardware because the owner specifically requested migration of the project context.
+
+## Objective and owner preferences
+
+Build a commercially viable private Python newsletter research and production engine.
+The owner is a student and wants low cost, largely autonomous exception-based operation,
+security and evidence-based quality first, and practical step-by-step teaching. The
+approved specification describes a ₹39/month AI intelligence newsletter for students,
+enthusiasts and technical readers, with Monday and Thursday 08:00 IST target editions,
+global coverage and approximately 5–7 minutes of reading. No automatic publication
+or subscription functionality in Phase 1. Avoid unnecessary complexity and spending.
+The owner asked to be consulted before any new permissions, downloads or access and
+prefers strong reasoning and fast execution where available. Availability of a specific
+Codex model, reasoning level or speed tier is controlled by the local app and account.
+
+## Permissions already granted in the previous chat
+
+| Number | Status and exact practical scope |
+| --- | --- |
+| 001 | Approved. Read-only environment verification: platform, hardware, Python, Homebrew, Git, Ollama, model inventory, storage, memory and relevant official documentation. No installations or changes. |
+| 002 | Approved. Access the supplied Phase 1 plan; create an isolated project workspace; architecture, Python code, simulated-data tests and project records; private ChatGPT Library checkpoint. It did not authorize live news, paid APIs, model downloads, account access or public publication. |
+| 003 | Approved. Verify the connected GitHub account, create and maintain the dedicated private repository, commit reviewed code, fictional fixtures, tests and records; exclude secrets, raw research, private databases and logs. Never modify unrelated repositories or make this one public. The requested owner and repo were verified. |
+| 004 | Approved. Recover an existing Ollama installation if present, otherwise download and install the official macOS app, launch it, inspect the local service and model inventory. No AI model download, paid subscription, cloud inference, OS security or power changes. The approved installation has not been verified as executed. |
+
+The owner requested direct operation of their Mac and created a local Codex project
+so that earlier instructions, approvals and work can be continued locally. Respect
+the new local app's approval controls. Use narrow access to the dedicated project
+and necessary approved technical checks. The earlier scope permits the owner's
+requested migration of project context to the same verified private repository.
+The owner prefers the assistant to do authorized work directly, rather than issue
+manual commands when local execution is available.
+
+## Repository and completed work
+
+Main repository: https://github.com/shabdsinghal6-sys/ai-newsletter-automation
+Primary branch: main. Visibility: private, verified through GitHub metadata.
+Previously the repository received 22 reviewed files in a625dd0; the verified 0.1.1
+commit was 67d19e5, followed by a checkpoint update in dcfc022. Read the current
+remote main before making changes; newer commits may supersede those historical SHAs.
+These migration documents are added in a subsequent commit.
+
+- Local code was built in a hosted Linux x86_64 workspace with Python 3.12 and SQLite.
+  The 0.1.1 clean-copy verification and separate unit/integration runs passed all 44
+  automated tests. The test results recorded in reports/ are simulated environment
+  results, not Mac validation.
+- Offline fixture registry, a hand-authored evidence ledger, source URL syntax checks,
+  strict JSON validation, date filtering, duplicate and history exclusion, scoring,
+  conflict rejection and numerical consistency checking.
+- Scripted small/strong model routing, schema rejection and escalation. No actual
+  LLM has interpreted an article. No model licensing decision or benchmark is final.
+- HTML, text and JSON subscriber previews and separate internal evidence, QA and
+  buffer records. A fixed demo generates six main stories and two reserve stories.
+  The QA status explicitly blocks publication; all fixture events and domains are
+  fictional, the draft is too short (roughly 285 words), and the reserve is thin.
+- SQLite versioned persistence, exclusive lock, backup/restore exercise, transaction
+  rollback, export recovery, completion marker and read-only export verification.
+- Pure-function calendar, resource-eligibility and approval-state simulations.
+  No installed macOS launchd job, actual resource monitoring, live missed-run recovery,
+  encrypted production backup or notifications have been validated.
+- No third-party Python dependency, public service, website, external API key, paid
+  service, live news acquisition, background scheduler, payment system or delivery
+  implementation. No spending was recorded during the previous development.
+
+The original 0.1.0 ZIP was saved privately in ChatGPT as an earlier checkpoint
+including local Git history and a simulated environment report. Do not treat it as
+the latest code; use GitHub main. The local working history and remote commit SHAs
+differ because the reviewed tree was uploaded through GitHub's authenticated API.
+No force-push or history replacement was performed.
+
+## Target Mac evidence and actual blocker
+
+The owner ran the project's read-only doctor.py diagnostic on the target machine
+and pasted its output. Offline prerequisites passed on Apple Silicon macOS.
+Python 3.14.7, SQLite, Git, Homebrew, launchctl, the Kolkata time zone and sufficient
+free storage were reported available. The target hardware matches the original plan.
+Ollama was absent from PATH. A subsequent check did not find /Applications/Ollama.app;
+the request to loopback port 11434 failed with a connection-refused error. The
+existing model directory did not report a match, but that test is inconclusive
+because the pasted shell text may have escaped the home-directory shorthand.
+A reported idle-time memory reading showed 82% free. This does not establish
+inference performance or thermal headroom. Actual power/charging conditions and
+available model inventory remain unverified.
+
+Permission 004 was granted afterward. The prior assistant suggested the official
+macOS download and then the following Homebrew alternative because the owner
+already has Homebrew. Neither route was confirmed executed. The previous chat
+could only run Linux commands, so it intentionally did not install Ollama there.
+The owner created a new local Codex project to resolve that constraint.
+
+## First local session procedure
+
+1. Verify the local agent can really execute on Darwin arm64. If it reports Linux
+   or a remote host, stop installation and ask the owner to select Local / This computer.
+2. Use the dedicated project folder. If this repo is already cloned, verify the
+   remote and status. If absent, clone the exact private repository above into an
+   empty dedicated folder or a new subdirectory. Do not overwrite any user work.
+   Use the owner's existing secure GitHub authentication or prompt them through
+   the local credential flow. Never ask them to paste access tokens into chat.
+3. Read the project records and both original instructions. Verify current main
+   and rerun only the offline checks before changing behavior:
+   python3 -I -B -S doctor.py
+   python3 -B -m unittest discover -s tests -v
+   python3 -I -B -S audit.py
+   python3 -B -m newsletter demo --dry-run
+   For an explicit persistent synthetic test, use python3 -B -m newsletter demo
+   and python3 -B -m newsletter verify. Keep runtime files private and ignored.
+4. Continue Permission 004. Check existing app locations, installed packages,
+   executable paths, and local model storage without reading unrelated files.
+   Prefer reuse. If absent, verify current official installation instructions and
+   use the official macOS application. The approved Homebrew cask alternative was:
+   HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install --cask ollama-app
+   Confirm current cask name, origin and scope before execution. Avoid automatic
+   unrelated package upgrades, unnecessary admin rights and remote shell scripts.
+   The official manual installation source is https://ollama.com/download/mac.
+   Launch the verified app with open -a Ollama. Do not start any model generation
+   just to confirm installation. If the app prompts for broader permissions,
+   sign-in, cloud access, model downloads or unrelated configuration, ask first.
+5. Validate server version and model inventory at 127.0.0.1:11434, using direct
+   local requests with proxy bypass and timeouts. Inspect local-only service
+   binding, memory pressure, and charging state without transmitting raw device
+   reports. Confirm actual results before marking the stage complete.
+6. Update PROJECT_STATE.md, DECISIONS.md, SECURITY.md and test reports as relevant.
+   Commit only reviewed project files, with private visibility and no secrets.
+   Keep the code and documentation in sync with main. Then ask for a new narrowly
+   scoped approval for real source trials and/or new model downloads as required.
+
+## Open gates and critical caveats
+
+- Real source collection requires source registry review, legal/terms checks,
+  bounded request and parser controls and explicit external-access approval.
+- Model candidates remain Qwen3 4B and 8B (quantized), subject to actual license
+  and benchmark evidence. Previously used or larger models may be alternatives.
+  No specific new download is authorized. Verify which weights are locally
+  available before recommending anything. Measure on the actual Mac.
+- Stage simulations are groundwork, not operational completion. Respect the
+  ordered real-world acceptance stages in PHASE_1_EXECUTION_PLAN.md. The Phase 1
+  system is incomplete. Do not promote preview/demo artifacts to ready-to-send.
+- 44 tests passing is an observed Linux result. A full security audit, model
+  quality check, target OS validation, live source permissions and timed
+  reliability/recovery are still required. The heuristic scan is not comprehensive
+  security certification. Keep mandatory manual review; two weeks alone do not
+  justify removing it.
+- No API keys, new paid services, external inference or production deployment.
+  If there is a material change to cost, privacy, architecture, access, download,
+  installation or publication, pause for explicit owner approval.
+
+## Conversation history from the old workspace
+
+1. The owner supplied Project Operating Instructions and the separate Phase 1 plan,
+   then requested scoped approval before work.
+2. Permission 001 was approved. Linux development runtime verified; physical Mac
+   unavailable to that chat. The full Phase 1 plan was reviewed.
+3. Permission 002 was approved. The private offline prototype, tests, documentation
+   and 0.1.0 package were created. The user authorized a separate GitHub repository.
+4. Permission 003 was approved. GitHub account verified, the private project
+   repository was created on main, project files uploaded and checked, and the
+   tests expanded from 35 to 44. No unrelated repo was changed.
+5. A private repository link was inaccessible in the user's browser, so a verified
+   copy of doctor.py was provided. The owner ran it locally. The Mac passed
+   prerequisites, Ollama was unconfirmed, the local API was unreachable and the
+   user approved Permission 004. No installation completion was established.
+6. The owner wanted direct execution of macOS commands. The old chat's executor
+   remained Linux despite the owner approving access. The owner opened the desktop
+   app, selected the local Codex workflow and created a project. They requested
+   migration of the whole chat context so development can continue without returning.

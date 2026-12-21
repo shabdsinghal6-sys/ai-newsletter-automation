@@ -3,8 +3,11 @@
 Permission 001 covered read-only compatibility checks. Permission 002 covers an isolated
 Python workspace, architecture, tests using simulated data, records and a private archive.
 This is the offline development track. Production stage acceptance remains sequential.
-The Mac, network ingestion, installations, downloads, paid services,
-background configuration and delivery are outside this build. No publication is allowed.
+Permission 003 authorizes maintaining the private project repository. Permission 004
+authorizes only existing Ollama recovery or official macOS installation and read-only
+verification. Network news ingestion, model downloads, unrelated installations, paid
+services, background configuration and delivery require separate approval.
+No publication is allowed. See HANDOFF.md for the permission scope and migration.
 
 ## Stage 1
 
@@ -13,7 +16,10 @@ SQLite and Git. The offline probe ran on Linux. Environment reports stay local.
 The owner ran doctor.py on the target Mac and supplied the result. Offline prerequisites
 passed. The local inference CLI was not found on PATH. Check the existing application,
 loopback service and model inventory before considering installation. Model availability,
-memory pressure and power conditions are still unverified. No inference was run.
+resource use under inference and power conditions are still unverified. An owner
+diagnostic reported substantial free memory at idle and an unreachable local Ollama
+server. Permission 004 was approved, but installation has not been verified as done.
+No inference was run.
 
 ## Development checkpoint 0.1.1
 
@@ -36,11 +42,20 @@ The private main branch received 22 reviewed files in commit a625dd0.
 The subsequent offline build passed 44 tests including export verification.
 The old ZIP is an earlier checkpoint. Use GitHub main for current files.
 
+## Migration to local Codex
+
+The owner created a local Codex project and asked to migrate the old conversation.
+The original two prompts are now in OPERATING_INSTRUCTIONS.md and
+PHASE_1_EXECUTION_PLAN.md. AGENTS.md tells the next agent how to resume.
+HANDOFF.md contains the actionable conversation history, exact approval boundaries
+and local next steps. These files preserve project continuity without a raw transcript.
+
 ## Next steps in order
 
-1. Check the existing local inference installation and model inventory without disclosing
-   private paths or secrets. Verify memory pressure and power conditions. Request approval
-   before any installation, downloads or system changes.
+1. Verify Darwin arm64 in local Codex. Clone or open this exact private repo without
+   overwriting work, read the handoff and rerun the tests. Under Permission 004,
+   locate or install the official Ollama app, verify server/model inventory and
+   resource conditions. Ask before new model downloads or other new permissions.
 2. Request approval for a narrow source trial after reviewing usage rights, licensing,
    privacy and editorial attribution for each source. No article downloads so far.
 3. Keep automatic delivery outside Phase 1. Record errors, rejected stories, edits,

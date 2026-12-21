@@ -6,6 +6,13 @@ This release runs a fixed fictional Monday morning. It produces a reader preview
 and a preliminary Thursday draft. It never contacts a source, starts Ollama, schedules
 a process or sends mail. No package installation, account or key is needed.
 
+## Resume the project in local Codex
+
+Start with AGENTS.md and HANDOFF.md. The original governing instructions and full
+Phase 1 plan live in OPERATING_INSTRUCTIONS.md and PHASE_1_EXECUTION_PLAN.md.
+The current project records and latest private GitHub main replace chat-memory
+dependence. Follow the permission boundaries and perform actual target validation.
+
 ## First check
 
 Open Terminal in the project directory. The read-only diagnostic checks
