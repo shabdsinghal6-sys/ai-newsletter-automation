@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from newsletter.private_edition import export_job, review_template, verify_job
+from newsletter.private_edition import export_job, review_template, verify_draft, verify_job
 from newsletter.storage import atomic, dump
 
 
@@ -51,3 +51,13 @@ class PrivateEdition(unittest.TestCase):
         atomic(output/'preview/edition.txt', 'unreviewed edit')
         with self.assertRaisesRegex(ValueError, 'changed export'):
             verify_job(self.job)
+
+    def test_staged_exercise_topic_cannot_change_after_baseline_review(self):
+        baseline = self.draft | {'stories':[dict(story, exercise_topic='An approved local test.')
+                                            for story in self.draft['stories']]}
+        staged = self.draft | {'release_allowed':False, 'inference_backend':'llama.cpp'}
+        atomic(self.job/'draft-ledger.json', dump(staged))
+        atomic(self.job/'evidence.json', dump({}))
+        with patch('newsletter.private_edition.grounded.checked_sources', return_value=({}, baseline)):
+            with self.assertRaisesRegex(ValueError, 'reviewed facts changed'):
+                verify_draft(self.job, self.job, self.job)
