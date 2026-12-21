@@ -5,11 +5,13 @@ import os
 import sqlite3
 import sys
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from .editorial import draft, render
 from .research import ROOT, KEY, MAX_AGE, load, rank
 from .private_edition import draft_job, export_job, verify_job
+from .release_collection import DEFAULT_AGE, collect, ranked_snapshot
+from .release_intake import review_sources, stage_intake
 from .schedule import slots
 from .storage import store, save, export, dump, folder, private, verify_latest
 
@@ -89,6 +91,23 @@ def main():
     draft_parser.add_argument('--large', type=Path, default=runtime/'local-weights/qwen3-8b.gguf')
     export_parser.add_argument('--review', type=Path, required=True)
 
+    collector = commands.add_parser('collect-releases', help='Refresh the seven approved public release feeds')
+    collector.add_argument('job', metavar='batch')
+    ranker = commands.add_parser('rank-releases', help='Rank a saved release batch locally')
+    ranker.add_argument('job', metavar='batch')
+    ranker.add_argument('--max-age-days', type=int, default=DEFAULT_AGE)
+    ranker.add_argument('--since-batch')
+    extractor = commands.add_parser('extract-releases', help='Propose source passages with Qwen3 4B')
+    extractor.add_argument('job', metavar='intake')
+    extractor.add_argument('--batch', required=True)
+    extractor.add_argument('--max-age-days', type=int, default=DEFAULT_AGE)
+    extractor.add_argument('--since-batch')
+    extractor.add_argument('--server', type=Path, default=runtime/'llama-b13368/llama-b13368/llama-server')
+    extractor.add_argument('--small', type=Path, default=runtime/'local-weights/qwen3-4b.gguf')
+    sources = commands.add_parser('review-sources', help='Save an independently reviewed claim baseline')
+    sources.add_argument('job', metavar='intake')
+    sources.add_argument('--review', type=Path, required=True)
+
     args = parser.parse_args()
     os.umask(0o077)
     try:
@@ -99,9 +118,30 @@ def main():
         else:
             if not KEY.fullmatch(args.job):
                 parser.error('use lowercase letters, digits and hyphens for the job name')
+            batches = runtime/'release-batches'
+            since = getattr(args, 'since_batch', None)
+            if since is not None and not KEY.fullmatch(since):
+                parser.error('invalid comparison batch name')
+            previous = batches/since if since else None
             parent = runtime/'private-editions'
             job = parent/args.job
-            if args.command == 'private-verify':
+            if args.command == 'collect-releases':
+                folder(runtime)
+                with lock(batches):
+                    result = collect(batches, args.job, datetime.now(timezone.utc))
+            elif args.command == 'rank-releases':
+                _, result = ranked_snapshot(batches/args.job, args.max_age_days, previous)
+            elif args.command in ('extract-releases', 'review-sources'):
+                intake = folder(runtime/'release-intakes')/args.job
+                with lock(parent):
+                    if args.command == 'extract-releases':
+                        if not KEY.fullmatch(args.batch):
+                            parser.error('invalid collection batch name')
+                        result = stage_intake(batches/args.batch, intake, args.max_age_days,
+                                              args.server, args.small, previous)
+                    else:
+                        result = review_sources(intake, args.review)
+            elif args.command == 'private-verify':
                 private(parent, True)
                 result = verify_job(job)
             else:
