@@ -32,3 +32,10 @@ GitHub main is the primary source. Start it with a reviewed snapshot so the orig
 machine-specific diagnostic stays in the private offline archive. The original two
 offline commits are preserved there. No licences, external workflows or collaborators
 were added. Keep the repository private. Never force-push the offline branch over main.
+
+## Standalone private edition integration
+
+Keep the fixture and cached-release workflows under the same CLI. Use separate
+per-job private stores for reviewed editions. Share the existing snapshot,
+rendering and integrity-verification code. A first-pass draft remains available
+for review, and an explicit decision bound to its digest gates preview export.
