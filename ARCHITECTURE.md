@@ -42,3 +42,17 @@ bound to the draft digest. Export rechecks the source identity and claim referen
 then saves a SQLite snapshot and writes HTML, text, JSON and separate internal
 evidence and QA. Private verification compares those files with the committed
 snapshot and completion marker.
+
+## Approved release collection and intake
+
+The explicit collector snapshots the seven configured GitHub release pages.
+It requests each page serially and reuses a complete prior page on HTTP 304.
+A complete-batch pointer advances only after every response is saved.
+The local ranker uses the batch timestamp in UTC, rejects future and stale
+rows, resolves exact duplicate identities and fingerprints, and retains at
+most one release per project. An optional earlier batch filters unchanged notes
+without treating a previous collection as a published edition.
+
+The intake asks Qwen3 4B to propose passage indices from the ranked releases.
+An independent source review chooses facts and cites exact excerpts before
+preparing the private baseline. The drafting and export review remain separate.
