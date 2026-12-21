@@ -50,3 +50,11 @@ before any publication.
 - Re-audited the Mac runtime and verified the old and newly reviewed SQLite exports.
 - Passed the private test on seven previously untested stable notes and kept the
   review and publication gates in place.
+
+## Repeatable collection and ranked intake
+
+- Added the approved-source collector, conditional refresh, freshness checks,
+  exact deduplication and deterministic ranking.
+- Connected local 4B suggestions to the reviewed claim baseline and existing
+  8B draft and final review commands.
+- Verified a seven-source retrospective on the Mac with publication disabled.
