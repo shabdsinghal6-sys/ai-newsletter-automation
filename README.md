@@ -81,3 +81,30 @@ python3 -B -m newsletter.grounded_field_trial \
 The run cross-checks the previously reviewed facts and uses 8B to draft the
 practical exercises. Review the complete output before any editorial approval.
 See the handoff and validation report for the actual Mac results.
+
+## Draft, review and export through the newsletter CLI
+
+Use a fresh job name from the project directory. The draft command uses the
+configured Mac's cached release notes, reviewed fact baseline, standalone binary,
+and local GGUFs. Run it with `--help` for path overrides.
+
+```sh
+python3 -B -m newsletter private-draft mac-private-example
+```
+
+In `runtime/private-editions/mac-private-example/`, read `raw-draft.md` against
+`draft-ledger.json`, `evidence.json`, and the cached release notes. Copy
+`review-template.json` to a separate owner-only file. The reviewer can revise the
+exercises and set the status to `reviewed` after independently checking the copy.
+Preserve the draft digest. Changes to facts or evidence require a new checked
+baseline and draft.
+
+```sh
+python3 -B -m newsletter private-export mac-private-example \
+  --review runtime/private-editions/mac-private-example/editor-review.json
+python3 -B -m newsletter private-verify mac-private-example
+```
+
+Open the HTML, text or JSON in the exported version's `preview` folder under
+`edition/outputs`. Evidence and QA are in `internal`. The private draft stays
+on hold until the review file matches it, and export keeps publication disabled.
