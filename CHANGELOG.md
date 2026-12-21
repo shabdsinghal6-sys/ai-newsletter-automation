@@ -33,3 +33,13 @@ The cached release trial now stages raw model drafts separately and exports read
 ## Standalone Qwen3 full-length rerun · 21 December 2026
 
 The private cached-release trial now has a standalone llama.cpp path on the Mac with local Qwen3 4B and 8B GGUF copies. The repeatable command is in README.md. The same seven sources produced a 1,285-word assembled raw draft and a 1,248-word reviewed draft with eleven source-checked factual sentences. Both live under ignored runtime/field-edition-qwen-direct. The trial uses locked factual coverage and model-written exercises. The existing Ollama service is optional for this path. See reports/VALIDATION.md for runtime evidence, editorial changes and remaining boundaries. Owner editorial approval remains pending.
+
+## Integrated private newsletter commands
+
+The standalone Qwen3 Mac runner is now reachable through the main newsletter CLI.
+See README.md for `private-draft`, `private-export` and `private-verify`.
+The Mac test mapped eleven claims with 4B and drafted seven stories with 8B.
+Pending and mismatched review decisions blocked export. The approved private-only
+review produced a 1,248-word edition and passed export verification. See
+reports/VALIDATION.md. The preview remains subject to owner editorial approval
+before any publication.
