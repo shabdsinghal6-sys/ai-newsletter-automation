@@ -72,3 +72,7 @@ The Mac passes the offline prerequisites and regression suite. Ollama 0.40.17 re
 ## Local model check · 21 December 2026
 
 The owner selected Qwen3 8B for primary drafting and 4B for smaller tasks. Both local tags passed a role-specific synthetic inference check, with structured output required for the successful 4B extraction. Real-article benchmarking and integration into the production path remain pending.
+
+## One-release trial checkpoint
+
+Completed the owner-approved private Ollama release trial. Qwen3 4B extracted verified fields and Qwen3 8B drafted one factually supported sentence with a minor readability issue. See reports/VALIDATION.md for the source, checks and limits. Recurring collection and publication remain gated.
