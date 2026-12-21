@@ -52,3 +52,13 @@ passages and source identity from the owner-controlled baseline and cached notes
 The review decision conveys editorial judgment. A digest checks for mismatches
 and does not authenticate the reviewer. Keep the local job and review files
 owner-only. The result is a private preview with publication disabled.
+
+## Collection boundaries
+
+The collector uses only the seven configured HTTPS GitHub Releases API endpoints.
+Requests are bounded by response size, page size, and timeout. Redirects, fetching
+article links, running release-note commands, and downloading release assets are
+outside the collector. Only whitelisted release fields are saved. Limits and rejections
+are enforced before source data is passed to a model or shown in a preview.
+Ranking and reviewed export are local. Exact release identity, excerpts and
+the intake review digest are checked before the source ledger is created.
