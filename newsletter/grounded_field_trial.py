@@ -95,7 +95,7 @@ def safe_step(step):
 
 
 def acceptable_steps(steps):
-    return (isinstance(steps, list) and 7 <= len(steps) <= 16
+    return (isinstance(steps, list) and 6 <= len(steps) <= 16
             and all(safe_step(step) for step in steps)
             and len({step.lower() for step in steps}) == len(steps))
 
@@ -124,12 +124,15 @@ def draft_exercise(generate, story, output):
             save(output / f'{key}-attempt-{attempt+1}.json', {'rejected':str(exc)})
             continue
         save(output / f'{key}-attempt-{attempt+1}.json', model)
-        for step in model['steps']:
+        for value in model['steps']:
+            if not isinstance(value, str):
+                continue
+            step = value.strip()
             if safe_step(step) and step.lower() not in seen:
                 steps.append(step)
                 seen.add(step.lower())
         count = lead + sum(words(step) for step in steps)
-        while count > 191 and len(steps) > 7 and count - words(steps[-1]) >= 141:
+        while count > 191 and len(steps) > 6 and count - words(steps[-1]) >= 141:
             count -= words(steps.pop())
         if acceptable_steps(steps) and 141 <= count <= 191:
             return steps
