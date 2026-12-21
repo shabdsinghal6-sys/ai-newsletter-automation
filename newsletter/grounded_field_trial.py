@@ -45,8 +45,9 @@ def save(path, value):
 def checked_sources(cache, baseline):
     evidence = load(baseline / 'evidence.json')
     ledger = load(baseline / 'claim-review.json')
-    if tuple(story['project'] for story in ledger['stories']) != tuple(EXPERIMENTS):
-        raise ValueError('expected the seven previously reviewed projects')
+    projects = [story['project'] for story in ledger['stories']]
+    if not 5 <= len(projects) <= 7 or len(set(projects)) != len(projects) or not set(projects) <= REPOSITORIES.keys():
+        raise ValueError('expected five to seven distinct approved projects')
     for story in ledger['stories']:
         key = story['project']
         details = evidence[key]
@@ -112,7 +113,7 @@ def acceptable_steps(steps):
             and len({step.lower() for step in steps}) == len(steps))
 
 
-def draft_exercise(generate, story, output):
+def draft_exercise(generate, story, output, story_count=7):
     key = story['project']
     topic = story.get('exercise_topic', EXPERIMENTS[key])
     lead = words(story['heading'] + ' ' + ' '.join(claim['sentence'] for claim in story['claims']))
@@ -121,8 +122,10 @@ def draft_exercise(generate, story, output):
              'results, links, commands or Markdown. Use only documented configurations. ')
     steps = []
     seen = set()
+    minimum = (987 + story_count-1)//story_count
+    maximum = 1337//story_count
     for attempt in range(5):
-        size = 11 if not steps else 3
+        size = (11 if story_count == 7 else 14) if not steps else 3
         schema = obj(steps={**array(STRING), 'minItems':size, 'maxItems':size})
         prompt = (f'Write exactly {size} practical actions for a newsletter reader. '
                   'Each array item is a detailed, standalone sentence describing what to do, '
@@ -144,14 +147,18 @@ def draft_exercise(generate, story, output):
                 steps.append(step)
                 seen.add(step.lower())
         count = lead + sum(words(step) for step in steps)
-        while count > 191 and len(steps) > 6 and count - words(steps[-1]) >= 141:
+        while count > maximum and len(steps) > 6 and count - words(steps[-1]) >= minimum:
             count -= words(steps.pop())
-        if acceptable_steps(steps) and 141 <= count <= 191:
+        if acceptable_steps(steps) and minimum <= count <= maximum:
             return steps
     raise ValueError(f'draft did not meet the structure and length gate: {key}')
 
 
-def edition_metadata():
+def edition_metadata(story_count=7):
+    if story_count != 7:
+        return dict(title='What changed in the AI developer stack',
+                    intro='These official releases offer practical checks for your next upgrade. '
+                          'The exercises suggest comparisons you can run on your own setup.')
     return dict(
         title='Seven changes worth testing in your AI developer stack',
         intro=('A model upgrade can change what your application loads, what its container expects, '
@@ -161,7 +168,7 @@ def edition_metadata():
 
 
 def render(stories, coverage):
-    edition = edition_metadata()
+    edition = edition_metadata(len(stories))
     title, intro = edition['title'], edition['intro']
     blocks = [f'# {title}', f'*Private retrospective · {coverage["first"]} to {coverage["last"]}*', intro]
     count = words(title + ' ' + intro)
@@ -189,13 +196,13 @@ def run(cache, baseline, output, binary, small, large):
     save(output/'evidence.json', evidence)
     with model_server(binary, large, output/'8b.log') as generate:
         for story in stories:
-            story['steps'] = draft_exercise(generate, story, output)
+            story['steps'] = draft_exercise(generate, story, output, len(stories))
             print('8B drafted', story['project'], flush=True)
     markdown, count = render(stories, ledger['coverage'])
     ledger.update(raw_words=count, release_allowed=False, inference_backend='llama.cpp')
     save(output/'draft-ledger.json', ledger)
     (output/'raw-draft.md').write_text(markdown)
-    print(f'Completed seven stories, {count} words, both model processes stopped', flush=True)
+    print(f'Completed {len(stories)} stories, {count} words, both model processes stopped', flush=True)
     return ledger
 
 
