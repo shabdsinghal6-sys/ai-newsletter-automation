@@ -196,3 +196,7 @@ The cached-release CLI now enforces four unique selections per release, filters 
 ## Claim-level review gate
 
 The cached release trial now stages raw model drafts separately and exports reader copy only from an independently reviewed claim ledger. The same-note Mac rerun and source checks are recorded in reports/VALIDATION.md. Keep the short private edition on hold for owner review.
+
+## Multi-source reading-length trial
+
+Seven official release notes (PyTorch, vLLM, Diffusers, ONNX Runtime, Anthropic Python SDK, OpenAI Python SDK and Transformers) were retrieved using one unauthenticated GitHub Releases API request per project under the reviewed API terms. On Darwin arm64, localhost Ollama ran Qwen3 4B and 8B sequentially and reported zero loaded models after generation. Extraction returned 28 passages, including noise. The raw draft had 17 stories and 878 story-body words, missing the requested structure and length. Independent editing produced seven source-checked stories and 1,030 reader words excluding source links (about 5.2 minutes at 200 words/minute). Practical suggestions are labeled separately. Drafts and evidence remain private under runtime/field-edition. The automated draft failed editorial acceptance; the reviewed copy meets reading length. Next checkpoint is tighter model output validation and independent editorial approval before publication.
