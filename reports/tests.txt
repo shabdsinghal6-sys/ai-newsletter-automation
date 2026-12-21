@@ -1,0 +1,40 @@
+test_credential (test_audit.Release.test_credential) ... ok
+test_diagnostic (test_audit.Release.test_diagnostic) ... ok
+test_import (test_audit.Release.test_import) ... ok
+test_approval (test_pipeline.Calendar.test_approval) ... ok
+test_conditions (test_pipeline.Calendar.test_conditions) ... ok
+test_slots (test_pipeline.Calendar.test_slots) ... ok
+test_bad_responses (test_pipeline.Editorial.test_bad_responses) ... ok
+test_changed_text (test_pipeline.Editorial.test_changed_text) ... ok
+test_escalation (test_pipeline.Editorial.test_escalation) ... ok
+test_fewer_stories (test_pipeline.Editorial.test_fewer_stories) ... ok
+test_html (test_pipeline.Editorial.test_html) ... ok
+test_number_drift (test_pipeline.Editorial.test_number_drift) ... ok
+test_timeout (test_pipeline.Editorial.test_timeout) ... ok
+test_access (test_pipeline.Persistence.test_access) ... ok
+test_atomic (test_pipeline.Persistence.test_atomic) ... ok
+test_buffer (test_pipeline.Persistence.test_buffer) ... ok
+test_changed_snapshot (test_pipeline.Persistence.test_changed_snapshot) ... ok
+test_corrupt (test_pipeline.Persistence.test_corrupt) ... ok
+test_lock (test_pipeline.Persistence.test_lock) ... ok
+test_offline_end_to_end (test_pipeline.Persistence.test_offline_end_to_end) ... ok
+test_recover_export (test_pipeline.Persistence.test_recover_export) ... ok
+test_restore (test_pipeline.Persistence.test_restore) ... ok
+test_reuse (test_pipeline.Persistence.test_reuse) ... ok
+test_rollback (test_pipeline.Persistence.test_rollback) ... ok
+test_symlink (test_pipeline.Persistence.test_symlink) ... ok
+test_baseline (test_pipeline.Research.test_baseline) ... ok
+test_batch_limit (test_pipeline.Research.test_batch_limit) ... ok
+test_date (test_pipeline.Research.test_date) ... ok
+test_discovery_cannot_confirm (test_pipeline.Research.test_discovery_cannot_confirm) ... ok
+test_history (test_pipeline.Research.test_history) ... ok
+test_json_limits (test_pipeline.Research.test_json_limits) ... ok
+test_low_value (test_pipeline.Research.test_low_value) ... ok
+test_malformed (test_pipeline.Research.test_malformed) ... ok
+test_no_unverified_numbers (test_pipeline.Research.test_no_unverified_numbers) ... ok
+test_rejected_urls (test_pipeline.Research.test_rejected_urls) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.048s
+
+OK

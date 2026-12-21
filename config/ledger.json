@@ -1,0 +1,185 @@
+{
+  "captions": {
+    "category": "tool",
+    "title": "Caption edits that keep their timing",
+    "evidence": "Reed now preserves timestamps when a caption is corrected.",
+    "fact": "Reed keeps the original timing when you fix a caption.",
+    "why": "If you edit lecture recordings, try correcting a name near the start. Check that the last sentence still lines up with the audio before exporting.",
+    "links": [
+      "https://atlas.example/captions",
+      "https://journal.example/captions"
+    ],
+    "ratings": [
+      5,
+      4,
+      5,
+      4,
+      5
+    ],
+    "crosscheck": true
+  },
+  "speech": {
+    "category": "model",
+    "title": "A smaller speech model for field notes",
+    "evidence": "Finch released an offline speech model for 4 languages.",
+    "fact": "Finch’s new speech model handles 4 languages offline.",
+    "why": "Try it on a noisy recording with a transcript you already trust. Names and place names are a useful first test.",
+    "links": [
+      "https://studio.example/speech"
+    ],
+    "ratings": [
+      5,
+      4,
+      5,
+      4,
+      4
+    ],
+    "crosscheck": false
+  },
+  "audit": {
+    "category": "research",
+    "title": "When a benchmark repeats itself",
+    "evidence": "The Kite study identified 12 repeated questions in its evaluation set.",
+    "fact": "Kite researchers found 12 duplicate questions in their test set.",
+    "why": "Repeated questions can give a single skill too much weight. When comparing models, ask how the authors checked their test data.",
+    "links": [
+      "https://atlas.example/audit",
+      "https://journal.example/audit"
+    ],
+    "ratings": [
+      5,
+      4,
+      5,
+      4,
+      3
+    ],
+    "crosscheck": true
+  },
+  "trace": {
+    "category": "agent",
+    "title": "A pause before an agent acts",
+    "evidence": "Relay added a user confirmation step for calendar changes.",
+    "fact": "Relay now asks for approval before changing a calendar.",
+    "why": "Test the cancellation path with a fictional meeting. A useful permission prompt should make clear whose calendar will change.",
+    "links": [
+      "https://studio.example/trace"
+    ],
+    "ratings": [
+      5,
+      4,
+      5,
+      4,
+      5
+    ],
+    "crosscheck": false
+  },
+  "diff": {
+    "category": "developer",
+    "title": "A clearer view of code suggestions",
+    "evidence": "Lantern added a line comparison for proposed edits.",
+    "fact": "Lantern now shows proposed code edits line by line.",
+    "why": "Read the removed lines first. A missing error check can be easier to spot there than in a complete rewritten function.",
+    "links": [
+      "https://studio.example/diff"
+    ],
+    "ratings": [
+      5,
+      4,
+      5,
+      4,
+      4
+    ],
+    "crosscheck": false
+  },
+  "maps": {
+    "category": "application",
+    "title": "Finding text on a scanned map",
+    "evidence": "Pine added label search for scanned maps.",
+    "fact": "Pine can now search labels in scanned maps.",
+    "why": "Start with a street you know and check the original scan. Handwriting and faded ink are good reasons to keep the image open.",
+    "links": [
+      "https://studio.example/maps"
+    ],
+    "ratings": [
+      5,
+      4,
+      5,
+      4,
+      3
+    ],
+    "crosscheck": false
+  },
+  "weak": {
+    "category": "update",
+    "title": "An icon changes",
+    "evidence": "A demo changed its icon.",
+    "fact": "The demo has a new icon.",
+    "why": "Check the icon.",
+    "links": [
+      "https://studio.example/weak"
+    ],
+    "ratings": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "crosscheck": false
+  },
+  "disputed": {
+    "category": "model",
+    "title": "A disputed release",
+    "evidence": "The test uses 3 files.",
+    "fact": "The test has 3 files.",
+    "why": "Check the file count.",
+    "links": [
+      "https://atlas.example/disputed",
+      "https://journal.example/disputed"
+    ],
+    "ratings": [
+      5,
+      4,
+      5,
+      4,
+      4
+    ],
+    "crosscheck": true
+  },
+  "labels": {
+    "category": "application",
+    "title": "Tracking changes to a dataset",
+    "evidence": "Orchid added a history of label corrections.",
+    "fact": "Orchid now records how dataset labels change.",
+    "why": "Compare the training and test labels before rerunning a benchmark. A correction could explain a shift in your score.",
+    "links": [
+      "https://atlas.example/labels"
+    ],
+    "ratings": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "crosscheck": false
+  },
+  "audio": {
+    "category": "application",
+    "title": "A second listen for reviewers",
+    "evidence": "Lark added playback of flagged audio segments.",
+    "fact": "Lark lets reviewers replay flagged sections of an audio file.",
+    "why": "Try replaying the sentence around a flagged word. A little context can clear up an ambiguous transcription.",
+    "links": [
+      "https://atlas.example/audio"
+    ],
+    "ratings": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "crosscheck": false
+  }
+}

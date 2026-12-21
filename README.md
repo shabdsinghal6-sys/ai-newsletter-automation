@@ -1,1 +1,50 @@
-# ai-newsletter-automation
+# AI newsletter automation
+
+Offline development build 0.1.0 · Python 3.12+ · macOS or Linux with the IANA time zone database
+
+This release runs a fixed fictional Monday morning. It produces a reader preview
+and a preliminary Thursday draft. It never contacts a source, starts Ollama, schedules
+a process or sends mail. No package installation, account or key is needed.
+
+## First check
+
+Open Terminal in the project directory. The read-only diagnostic checks
+available tools, storage and SQLite. On macOS it also reads CPU and memory details.
+It does not enumerate models. Review the report before sharing it.
+
+```sh
+python3 -I -B -S doctor.py
+```
+
+If Python or SQLite is missing, stop and review options before installing anything.
+
+## Run the simulation
+
+For an in-memory run that leaves no demo database, use `python3 -B -m newsletter demo --dry-run`.
+To produce local files from the same fixtures, run the following command.
+
+```sh
+python3 -B -m newsletter demo
+```
+
+Expect six stories, two buffer entries and release_allowed set to false. The
+reader files are under runtime/outputs/v0001/preview. Open edition.html locally.
+The fictional links are displayed as text to prevent accidental requests.
+The internal folder holds evidence, QA and a preliminary draft. Only use a version
+with a COMPLETE marker. Check that the last command succeeded. An older export may
+still exist after a failed run. The initial fixture has 285 words including labels and links.
+
+## Maintenance
+
+- Run `python3 -B -m unittest discover -s tests -v` after changes.
+- Run `python3 -I -B -S audit.py` before committing. Review the staged diff manually.
+- Repeating a run reuses the version for the same payload. A different payload creates
+  another version. There is no human approval command in this simulation.
+- On a failed run, fix the input, storage or permission problem and rerun. If SQLite
+  is corrupt, keep the damaged directory for investigation. Move it aside and replay
+  only the supplied fixtures in a fresh folder. Avoid overwriting unique data.
+- Only the original offline ZIP includes a local history.bundle. To recover source history in a new
+  sibling directory run `git clone history.bundle ../newsletter-recovered` from that
+  extracted folder. For current development use the private GitHub main branch. For rollback, inspect
+  earlier commits with `git log --oneline` and use a fresh worktree at a reviewed commit.
+- Read PROJECT_STATE.md and SECURITY.md before further work. No public deployment.

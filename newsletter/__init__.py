@@ -1,0 +1,1 @@
+"""Offline newsletter development kit."""

@@ -1,0 +1,34 @@
+# Decision log
+
+## 2026-12-21
+
+- Approved scope follows Permissions 001 and 002. Keep simulated work isolated.
+- Use a local Git repository with no remote. A Git bundle preserves history in the
+  release without distributing executable hooks, local configuration or personal details.
+- SQLite transactions suit one local writer. A server adds maintenance without a
+  measured concurrency need. No third-party Python packages are required.
+- Use strict JSON fixtures for reproducible tests. XML and live HTML need separate
+  parser and access-policy reviews. Never assume permission from public visibility.
+- Keep scheduling and model interactions as simulations until their hardware,
+  legal, security and quality gates are verified. All test results refer to fixtures.
+
+## Simulation parameters, open to revision
+
+- Six main items and two reserve items demonstrate the buffer. Never withhold
+  important news merely to pad a future edition. The 7-day age limit, 2-hour
+  freshness window, 200 words per minute estimate and 4096 MiB eligibility example
+  are provisional test settings. Real resource thresholds need hardware measurements.
+- Five editorial ratings in order cover novelty, importance, technical value, reader
+  relevance and impact. The score adds recency and evidence breadth, then a small
+  category adjustment. Scores and event identifiers are hand-authored. No semantic
+  duplicate detection or automated truth assessment is claimed.
+- Source links use reserved example domains. Offline preview labels remain visible.
+  Approval states are a pure function under test. No command promotes a real issue.
+
+## Private repository
+
+Permission 003 supersedes the initial local-only version control decision.
+GitHub main is the primary source. Start it with a reviewed snapshot so the original
+machine-specific diagnostic stays in the private offline archive. The original two
+offline commits are preserved there. No licences, external workflows or collaborators
+were added. Keep the repository private. Never force-push the offline branch over main.

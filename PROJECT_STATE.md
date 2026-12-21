@@ -1,0 +1,44 @@
+# Private AI newsletter · 21 December 2026
+
+Permission 001 covered read-only compatibility checks. Permission 002 covers an isolated
+Python workspace, architecture, tests using simulated data, records and a private archive.
+This is the offline development track. Production stage acceptance remains sequential.
+The Mac, network ingestion, installations, downloads, paid services,
+background configuration and delivery are outside this build. No publication is allowed.
+
+## Stage 1
+
+The supplied execution plan was reviewed. The development environment has Python,
+SQLite and Git. The offline probe ran on Linux. Environment reports stay local.
+The production check is open until the owner runs doctor.py on macOS and local model
+availability, memory pressure and power conditions are verified. No inference was run.
+
+## Development checkpoint 0.1.0
+
+| Stage | Evidence available | Production gate outstanding |
+| --- | --- | --- |
+| 1 | Linux runtime and SQLite probe, requirements review | Mac diagnostic and existing model inventory |
+| 2 | Private GitHub, main branch, design, initial review | Ongoing review of future changes |
+| 3 | Offline registry, 21 fixture rows, ranking and previous-event exclusion | Approved live sources, permitted access, network controls and real dates |
+| 4 | Scripted routing, schema rejection, escalation | Commercial licence check for exact weights, matched article benchmarks, memory and heat |
+| 5 | HTML, text, JSON, evidence and QA simulation | Human-verified real claims, editorial examples, refinement and length |
+| 6 | Fixed clock, eligibility, two slots and gate tests | Real macOS trigger, monitoring, catch-up, notifications and live refresh |
+| 7 | Automated tests including rollback, export recovery and restore | Production audit, hardware testing, encrypted recovery and four observed reviews |
+
+The authenticated GitHub account was verified and Permission 003 authorizes a private
+project repository. The primary repository is shabdsinghal6-sys/ai-newsletter-automation
+on main. Private visibility and push access were verified at creation. Never put exports, environment-specific reports or database files there.
+The original execution plan takes precedence over this development summary.
+
+## Next steps in order
+
+1. Confirm the owner's Mac diagnostic. Check installed local models separately without
+   disclosing paths or secrets. Verify the target hardware before any installation.
+2. Request approval for a narrow source trial after reviewing usage rights, licensing,
+   privacy and editorial attribution for each source. No article downloads so far.
+3. Keep automatic delivery outside Phase 1. Record errors, rejected stories, edits,
+   scheduling misses, resource usage and security findings for every reviewed edition.
+   Proposed minimum for a later autonomy review is four consecutive manually reviewed
+   editions with no unsupported significant claims, no critical findings, complete
+   evidence coverage, no missed deadlines and a demonstrated recovery drill. Meeting
+   those targets never changes the approval requirement automatically.
