@@ -188,3 +188,7 @@ Completed the owner-approved private Ollama release trial. Qwen3 4B extracted ve
 ## Broader private trial
 
 Completed a five-story private draft from three official releases and verified it against the notes. Publication remains blocked. See reports/VALIDATION.md for selection failures, editorial corrections and next implementation work.
+
+## Cached multi-release rerun
+
+The cached-release CLI now enforces four unique selections per release, filters contributor credits before inference, derives title dates from UTC metadata and separates internal references from reader exports. The same-note Mac rerun passed these four checks. Keep the resulting edition on hold pending claim-level support and editorial review. See reports/VALIDATION.md.
