@@ -176,3 +176,7 @@ The owner created a new local Codex project to resolve that constraint.
 ## Mac verification · 21 December 2026
 
 The local Mac validation supersedes the earlier installation blocker. See PROJECT_STATE.md and reports/VALIDATION.md. Resume with selection and approval of the first model artifact before downloading weights.
+
+## Local model check · 21 December 2026
+
+Both requested models are installed and exercised locally. Use qwen3:8b (digest prefix 500a1f067a9f) for drafting and qwen3:4b (359d7dd4bcda) for smaller tasks. See reports/VALIDATION.md for the 4B output-format failure and successful structured retry. The demo still uses scripted routing. Next gate is a bounded real-source trial with source access review and owner approval before collection.
