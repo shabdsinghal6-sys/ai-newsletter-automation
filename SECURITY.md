@@ -71,3 +71,13 @@ responses with agreement in both orders before suppressing a suggestion. It is
 a coverage filter and cannot certify facts. An independent claim review and final
 editorial decision still gate preview export. No draft, test fixture, or local
 preview records itself as published.
+
+## Scheduler runtime boundaries
+
+The launchd agent is per-user. The project uses fixed macOS resource queries
+and the existing seven-source collector. The scheduler uses the same local
+model lock as manual extraction and drafting, and each model server closes at
+the end of its stage. It makes no power, privacy or system configuration
+changes. A generated plist must use a project location accessible to the
+background process under macOS filesystem privacy rules. The worker requires
+source review before drafting and leaves editorial review and export explicit.
