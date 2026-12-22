@@ -70,3 +70,20 @@ Suppression decisions and the publication URL-set fingerprint travel with
 the intake. Source review protects against reinstating suppressed passages.
 Drafting and export check that the history snapshot behind a ranked intake is
 still current. Synthetic and live publication histories use separate paths.
+
+## macOS preparation worker and rolling reserve
+
+A per-user launchd calendar trigger calls a single private scheduler tick
+from the project directory. It defers work until power, idle time and memory
+permit. State records the two upcoming Kolkata deadlines, the last attempted
+refresh, a resumable collection and intake checkpoint, and the current draft
+or recorded hold for each slot. Atomic state plus the shared project lock
+protect runs from overlap. A repeated tick reuses finished work. Collection
+retries are separate from editorial draft retries.
+
+The primary and reserve are planned from the same checked batch with separate
+freshness cutoffs at their deadlines. The reserve excludes primary release
+URLs and known-same suggestions. Source and final editorial approvals remain
+explicit. A rollover flags missed deadlines, refreshes reserve evidence before
+using it as primary, and rebuilds an upcoming reserve. No scheduler state
+grants publication authorization.
