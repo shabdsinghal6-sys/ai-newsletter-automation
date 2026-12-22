@@ -66,3 +66,11 @@ before any publication.
 - Added owner-confirmed publication history and stale-history checks on review
   and export. Private drafts still do not record a publication.
 - Verified the five-story, claim-reviewed private Mac test and isolated history.
+
+## Private macOS schedule and buffer
+
+- Added the LaunchAgent configuration, availability probes, persistent refresh
+  checkpoints and missed-run recovery.
+- Added separate deadline-aware primary and reserve intakes, with explicit
+  claim review before model drafting and editorial review before export.
+- Verified launchd preparation and rollover in a private Mac rehearsal.
