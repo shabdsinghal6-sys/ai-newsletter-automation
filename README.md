@@ -179,3 +179,46 @@ python3 -B -m newsletter record-publication my-edition --version 1 \
 This only writes local history. Use `--publication-history` to select a separate
 history database for validation. Use the same path for ranking, intake, source
 review, private drafting and private export when testing with a separate file.
+
+## Private scheduling and rolling buffer on macOS
+
+Generate the per-user launchd plist and inspect the current schedule state.
+
+```sh
+python3 -B -m newsletter schedule-config
+python3 -B -m newsletter schedule-status
+```
+
+The agent runs at user-session load and checks hourly. The worker computes the
+Monday and Thursday 08:00 deadlines in Asia/Kolkata. It checks for AC power,
+at least five minutes of idle time, and a usable memory reading before work.
+It refreshes about every twelve hours and checks again near a deadline. A
+failed refresh or draft is held for retry. The SQLite publication history
+continues to apply when the scheduler ranks sources.
+
+The state shows the primary and reserve due dates, intake IDs, draft IDs, and
+which reviews are pending. The reserve excludes primary releases and compares
+its 4B suggestions against primary evidence. Slots with fewer than five
+eligible stories are marked thin. A reserve rolled into the primary slot
+requires a fresh source check. Finish source review using the listed intake
+ID. On a later eligible tick the worker drafts with 4B and 8B. Submit the
+separate editorial review through `private-export`, using the cache and
+baseline from that slot's intake. The scheduler never exports or sends on
+its own.
+
+For a one-shot cached rehearsal, use the same arguments with either
+`schedule-config` or `schedule-tick`:
+
+```sh
+python3 -B -m newsletter schedule-config --rehearsal my-test \
+  --at 2026-12-21T20:00:00Z --batch mac-collection-one --max-age-days 60
+python3 -B -m newsletter schedule-status --rehearsal my-test
+```
+
+Use a private project location that the background process can access. macOS
+may block LaunchAgents from opening a project or its logs in Documents.
+The reported plist can be bootstrapped with `launchctl bootstrap gui/$(id -u)`
+and the reported path. Unload it with `launchctl bootout gui/$(id -u)/LABEL`,
+substituting the reported label. A rehearsal uses a distinct label, recorded
+clock, cached batch, and isolated state. It bypasses resource probes only in
+that cached test mode. No sleep or power settings are changed.
