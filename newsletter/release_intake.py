@@ -37,8 +37,10 @@ def suggest(generate, project, passages):
     raise ValueError(f'no bounded evidence selection for {project}')
 
 
-def stage_intake(batch, intake, days, server, small, previous=None, published=(), history=()):
-    selected, ranking = ranked_snapshot(batch, days, previous, published)
+def stage_intake(batch, intake, days, server, small, previous=None, published=(), history=(),
+                 *, selection=None, reserved=()):
+    selected, ranking = (ranked_snapshot(batch, days, previous, published)
+                         if selection is None else selection)
     if not selected:
         raise ValueError('no eligible releases in this window')
     intake.mkdir(mode=0o700)
@@ -49,7 +51,7 @@ def stage_intake(batch, intake, days, server, small, previous=None, published=()
             indices = suggest(generate, candidate['project'], candidate['passages'])
             candidate['suggested_indices'] = indices
             print('4B suggested', candidate['project'], indices, flush=True)
-        retained, semantic = deduplicate(generate, selected, history)
+        retained, semantic = deduplicate(generate, selected, history, reserved)
 
     entries = {}
     for candidate in retained:
