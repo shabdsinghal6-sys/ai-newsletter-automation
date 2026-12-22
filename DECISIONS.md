@@ -55,3 +55,12 @@ worker's Asia/Kolkata timezone. Persist preparation progress in the private
 workspace and resume on the next eligible tick. The next slot is a separate
 reserve with deadline freshness checks and deduplication against the primary.
 Keep the reserve review and any subsequent publication decision independent.
+
+## Installed Mac scheduler location
+
+Deploy the reviewed worker to an owner-only application data directory at
+`~/Library/Application Support/AI Newsletter`. Store the active runtime, private
+reviews, model weights and publication history alongside the worker there.
+Register a per-user LaunchAgent in `~/Library/LaunchAgents`. This keeps
+background access scoped to the worker's own files and resolves the macOS
+Documents privacy blocker without changing privacy settings.
