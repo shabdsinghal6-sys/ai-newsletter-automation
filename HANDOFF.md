@@ -272,3 +272,20 @@ previously covered change. Local 4B extraction and 8B drafting produced a
 five-story private edition with five source-checked claims and 1,102 words after
 review. SQLite verification, the release audit and all 64 tests passed. No
 actual publication history was created or updated. See reports/VALIDATION.md.
+
+## macOS preparation and rolling reserve
+
+The private scheduler is implemented as a per-user launchd tick with a saved
+refresh checkpoint, missed-run recovery, idempotent drafting, and separate
+primary and reserve slots for Monday and Thursday at 08:00 Kolkata time.
+Resource and freshness checks gate scheduled work. Claims and editorial
+approval remain explicit, and the worker never exports or publishes on its own.
+
+A native launchd rehearsal on the Mac recovered a missed refresh and ran local
+4B and 8B for five primary and five reserve stories. The 1,151-word primary
+preview passed integrity verification after independent review. Its reserve
+remained preliminary. Rollover restaged the upcoming slots and required fresh
+review. The Documents checkout triggered macOS privacy controls, so native
+tests ran from a private staged copy. The rehearsal agent was unloaded and
+recurring operation still needs an accessible project location. See README.md
+and reports/VALIDATION.md for the config, actual results, and private paths.
