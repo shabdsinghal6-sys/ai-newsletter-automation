@@ -289,3 +289,19 @@ review. The Documents checkout triggered macOS privacy controls, so native
 tests ran from a private staged copy. The rehearsal agent was unloaded and
 recurring operation still needs an accessible project location. See README.md
 and reports/VALIDATION.md for the config, actual results, and private paths.
+
+## Recurring Mac worker enabled
+
+The active per-user LaunchAgent now starts the owner-only worker in
+`~/Library/Application Support/AI Newsletter` at login and checks at minute 05
+each hour. This replaces the protected Documents path for background work.
+Run scheduler status, source review and final private export commands from
+the installed worker for its active intake IDs. Its `runtime/` owns the
+schedule, reviews and publication history.
+
+Native launchd execution succeeded from the installed location. Its first
+live tick deferred according to the AC and idle checks. A timed private
+rehearsal used 4B and 8B, held the edition for the required source and
+editorial reviews, and verified the reviewed SQLite export. The rehearsal
+agent was removed from launchd and recurring private preparation remains
+enabled. See reports/VALIDATION.md for the verification evidence.
