@@ -210,3 +210,33 @@ audit passed. Tests exercised idle/resource deferral, a failed collection,
 backoff and resumption, deadlines, and reserve freshness. The one-shot
 LaunchAgent was unloaded. A recurring agent from the Documents checkout was
 not enabled. No real publication history, privacy settings, or delivery changed.
+
+## Recurring Application Support deployment
+
+Installed the worker at `~/Library/Application Support/AI Newsletter` with
+owner-only access. The deployed package, configuration and fixtures matched
+all 18 source files copied from the reviewed project. Both reused GGUFs
+matched their recorded digests. Installed and enabled the per-user
+`com.shabdsinghal.ai-newsletter-private` LaunchAgent in `~/Library/LaunchAgents`.
+The installed plist passed plutil validation and matched the generated file.
+launchctl confirmed the installed working directory, enabled state and hourly
+calendar with minute 05. The first live invocation exited successfully and
+wrote its state under the new location. It deferred collection and inference
+because AC and idle requirements were unmet on that tick.
+
+A separate rehearsal agent ran in the installed worker with cached approved
+sources and an isolated clock and state. It staged five primary and six
+reserve candidates. Pending source review failed closed. After the exact
+source passages were reviewed, a calendar-only rehearsal fired at 15:51 IST
+and exited successfully. Qwen3 4B mapped six checked claims and Qwen3 8B
+drafted five stories. Both model servers shut down. Pending editorial review
+blocked export. The final 1,151-word private preview matched its SQLite
+snapshot. The rehearsal agent was unloaded after the test. The live agent
+remained enabled. All 67 automated tests and the release audit passed.
+
+The additional live tick also exited successfully and deferred under the
+normal power and idle gate. A targeted launchd power probe reported battery
+power, and the battery registry showed no connected external source at that
+check. Both temporary test agents were unloaded. The recurring job remained
+enabled and the tested 4B/8B edition remains private in the installed worker.
+The fresh live collection will start on an eligible normal tick.
