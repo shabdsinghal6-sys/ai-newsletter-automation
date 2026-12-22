@@ -47,3 +47,11 @@ stage. Keep the standard freshness window at seven days and require an explicit
 wider window for retrospectives. Provide previous-batch suppression as a
 comparison only. An earlier collection does not grant publication status.
 Keep model passage suggestions and both editor decisions in the local workflow.
+
+## Local scheduling and rolling reserve
+
+Use a per-user launchd check with the publication calendar computed in the
+worker's Asia/Kolkata timezone. Persist preparation progress in the private
+workspace and resume on the next eligible tick. The next slot is a separate
+reserve with deadline freshness checks and deduplication against the primary.
+Keep the reserve review and any subsequent publication decision independent.
