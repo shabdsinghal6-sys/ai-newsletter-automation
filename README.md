@@ -222,3 +222,29 @@ and the reported path. Unload it with `launchctl bootout gui/$(id -u)/LABEL`,
 substituting the reported label. A rehearsal uses a distinct label, recorded
 clock, cached batch, and isolated state. It bypasses resource probes only in
 that cached test mode. No sleep or power settings are changed.
+
+### Installed worker on the owner's Mac
+
+Use the Application Support copy for scheduled work and the reviews associated
+with it. That copy owns the active scheduler state, intake directories,
+publication history and prepared editions.
+
+```sh
+cd "$HOME/Library/Application Support/AI Newsletter"
+python3 -B -m newsletter schedule-status
+launchctl print "gui/$(id -u)/com.shabdsinghal.ai-newsletter-private"
+```
+
+The installed plist is
+`~/Library/LaunchAgents/com.shabdsinghal.ai-newsletter-private.plist`.
+The user agent checks at login and at minute 05 of each hour. On an
+eligible check it proceeds to the same explicit source and editorial
+review gates described above. Its `runtime/schedule/live/state.json`
+shows whether it prepared an intake or deferred for power, idle time or
+memory. The weekly deadlines remain Monday and Thursday at 08:00
+Asia/Kolkata.
+
+The GitHub project remains the source of reviewed code. Deploy reviewed
+changes to the worker's `newsletter/` package before asking launchd to
+run the new version. Keep the worker's private `runtime/` directory,
+which contains its checkpoints, review history, and model files.
