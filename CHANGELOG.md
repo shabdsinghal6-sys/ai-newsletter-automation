@@ -74,3 +74,8 @@ before any publication.
 - Added separate deadline-aware primary and reserve intakes, with explicit
   claim review before model drafting and editorial review before export.
 - Verified launchd preparation and rollover in a private Mac rehearsal.
+
+## Mac scheduler deployment
+
+- Installed and enabled the per-user LaunchAgent from private Application Support.
+- Verified its login tick and a separate timed 4B/8B rehearsal with both review gates.
