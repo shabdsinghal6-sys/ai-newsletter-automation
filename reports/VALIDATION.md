@@ -175,3 +175,38 @@ a 1,045-word edition. Independent review produced a 1,102-word private preview
 passed, as did the release audit. Both model servers shut down and
 release_allowed stayed false. See runtime/private-editions/mac-history-review
 and the ignored release intake and test history directories.
+
+## macOS scheduler and rolling reserve rehearsal
+
+The generated live plist passed plutil validation. A one-shot user launchd
+probe from the Documents project was blocked by macOS. Logs showed a denied
+stdout open, and a second probe with temporary logs reached the Documents
+privacy prompt for Python. The diagnostic jobs were unloaded without changing
+privacy settings. A project-only staged copy in a private temporary directory
+ran successfully as a real user LaunchAgent. It used existing GGUFs and
+standalone llama.cpp, cached official release notes, and an explicitly simulated
+clock/window. The production resource probes were checked separately on the Mac.
+The overnight clock changes and missed deadline scenarios were rehearsed with
+inputs, without forcing the machine to sleep or changing its clock.
+
+The first native tick prepared five eligible Thursday candidates and six
+Monday reserve candidates, with no shared release URLs. Two independent
+source reviews selected five stories in each slot. The next native tick was
+set beyond the scheduled refresh and recorded missed_refresh_recovery. Both
+slots ran Qwen3 4B to map claims and Qwen3 8B to draft exercises. The primary
+draft mapped six claims and contained 1,133 words. The reserve mapped five
+claims and contained 1,137 words. Both held for editorial review. The export
+command blocked both pending review templates. After independent primary
+editorial review, its 1,151-word private preview matched the SQLite snapshot.
+The reserve remained a preliminary draft.
+
+Replaying the same native tick retained the sequence number and the same two
+draft jobs. The scheduler then ran with a clock past the Thursday deadline.
+Monday rolled forward to primary and the following Thursday became the reserve.
+The worker refreshed both intakes and required source review again. Private
+state and read-only verified output were preserved under
+runtime/schedule/rehearsal/mac-native-results. All 67 tests and the release
+audit passed. Tests exercised idle/resource deferral, a failed collection,
+backoff and resumption, deadlines, and reserve freshness. The one-shot
+LaunchAgent was unloaded. A recurring agent from the Documents checkout was
+not enabled. No real publication history, privacy settings, or delivery changed.
