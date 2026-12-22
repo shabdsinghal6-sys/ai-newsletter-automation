@@ -8,10 +8,11 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from .editorial import draft, render
+from .mac_schedule import plist as schedule_plist, read_state, tick as schedule_tick
 from .research import ROOT, KEY, MAX_AGE, load, rank
 from .private_edition import draft_job, export_job, verify_job
 from .publication_history import check_baseline_history, read_history, record_publication
-from .release_collection import DEFAULT_AGE, collect, ranked_snapshot
+from .release_collection import DEFAULT_AGE, collect, ranked_snapshot, utc_timestamp
 from .release_intake import review_sources, stage_intake
 from .schedule import slots
 from .storage import store, save, export, dump, folder, private, verify_latest
@@ -116,6 +117,16 @@ def main():
     for command in (ranker, extractor, sources, draft_parser, export_parser, publication):
         command.add_argument('--publication-history', type=Path, default=runtime/'publication-history.sqlite3')
 
+    scheduled = commands.add_parser('schedule-tick', help='Prepare the upcoming private edition and reserve')
+    setup = commands.add_parser('schedule-config', help='Generate the macOS LaunchAgent configuration')
+    status = commands.add_parser('schedule-status', help='Read private scheduler state')
+    for command in (scheduled, setup, status):
+        command.add_argument('--rehearsal', help='An isolated private rehearsal name')
+    for command in (scheduled, setup):
+        command.add_argument('--at', help='A timezone-qualified rehearsal time')
+        command.add_argument('--batch', help='An existing private release batch for rehearsal')
+        command.add_argument('--max-age-days', type=int, default=DEFAULT_AGE)
+
     args = parser.parse_args()
     os.umask(0o077)
     try:
@@ -123,6 +134,38 @@ def main():
             result = verify_latest(runtime)
         elif args.command == 'demo':
             result = run(None if args.dry_run else runtime)
+        elif args.command in ('schedule-tick', 'schedule-config', 'schedule-status'):
+            if args.rehearsal and (len(args.rehearsal)>20 or not KEY.fullmatch(args.rehearsal)):
+                parser.error('use a short rehearsal name with lowercase letters, digits or hyphens')
+            folder(runtime)
+            scheduler = folder(runtime/'schedule')
+            state = scheduler/(f'test-{args.rehearsal}' if args.rehearsal else 'live')
+            if args.command == 'schedule-status':
+                result = read_state(state)
+            else:
+                if args.rehearsal and (not args.at or not args.batch or not KEY.fullmatch(args.batch)):
+                    parser.error('rehearsals need --at and an existing --batch name')
+                if not args.rehearsal and (args.at or args.batch or args.max_age_days != DEFAULT_AGE):
+                    parser.error('time, batch, and age overrides are rehearsal-only')
+                if not 1 <= args.max_age_days <= 60:
+                    parser.error('choose a window of one to sixty days')
+                if args.rehearsal:
+                    now = utc_timestamp(args.at)
+                    cached = runtime/'release-batches'/args.batch
+                    extra = ['--rehearsal',args.rehearsal,'--at',args.at,'--batch',args.batch,
+                             '--max-age-days',str(args.max_age_days)]
+                else:
+                    now, cached, extra = datetime.now(timezone.utc), None, ()
+                if args.command == 'schedule-config':
+                    result = schedule_plist(scheduler,extra)
+                else:
+                    def do_collect(batch, clock):
+                        with lock(batch.parent):
+                            return collect(batch.parent,batch.name,clock)
+                    with lock(runtime/'private-editions'), lock(state):
+                        override = {'resources':lambda: {'cached_rehearsal':True}} if args.rehearsal else {}
+                        result = schedule_tick(state,runtime,now,do_collect,cached_batch=cached,
+                                               days=args.max_age_days,**override)
         else:
             if not KEY.fullmatch(args.job):
                 parser.error('use lowercase letters, digits and hyphens for the job name')
