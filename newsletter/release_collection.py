@@ -165,7 +165,8 @@ def candidate_passages(body):
     return sorted(eligible.values(), key=lambda item: -item[0])[:8]
 
 
-def ranked_pages(pages, as_of, days=DEFAULT_AGE, previous=None, published=()):
+def ranked_pages(pages, as_of, days=DEFAULT_AGE, previous=None, published=(),
+                 *, exclude=(), needed_at=None):
     if as_of.tzinfo is None or not 1 <= days <= 60:
         raise ValueError('invalid freshness window')
     counters = Counter()
@@ -183,6 +184,12 @@ def ranked_pages(pages, as_of, days=DEFAULT_AGE, previous=None, published=()):
                 continue
             if when > as_of or as_of - when > timedelta(days=days):
                 counters['future' if when > as_of else 'stale'] += 1
+                continue
+            if needed_at is not None and needed_at-when > timedelta(days=days):
+                counters['stale_by_deadline'] += 1
+                continue
+            if row['html_url'] in exclude:
+                counters['reserved_for_primary'] += 1
                 continue
             # Multiple rows for a tag are acceptable only when their release records agree.
             grouped.setdefault((project, row['tag_name']), []).append((when, row))
@@ -236,14 +243,14 @@ def saved_batch(batch):
     }
 
 
-def ranked_snapshot(batch, days, previous=None, published=()):
+def ranked_snapshot(batch, days, previous=None, published=(), **filters):
     as_of, pages = saved_batch(batch)
     old_pages = None
     if previous is not None:
         old_as_of, old_pages = saved_batch(previous)
         if old_as_of >= as_of:
             raise ValueError('comparison batch must be earlier')
-    selected, rejected = ranked_pages(pages, as_of, days, old_pages, published)
+    selected, rejected = ranked_pages(pages, as_of, days, old_pages, published, **filters)
     return selected, dict(batch=batch.name, as_of=as_of.isoformat(), max_age_days=days,
                           since_batch=previous.name if previous else None,
                           eligible=len(selected), rejected=rejected,
