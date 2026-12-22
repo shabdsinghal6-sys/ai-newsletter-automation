@@ -81,3 +81,12 @@ class ReleaseCollection(unittest.TestCase):
                 collect(root,'failed',NOW+timedelta(minutes=2),fetch=interrupted)
             self.assertFalse((root/'failed').exists())
             self.assertEqual((root/'CURRENT').read_text(),'second\n')
+
+    def test_reserve_skips_primary_releases_and_checks_age_at_deadline(self):
+        primary=release('pytorch','v2.0')
+        aging=release('vllm','v2.0',age=5,body=OTHER)
+        selected,rejected=ranked_pages(pages(pytorch=[primary],vllm=[aging]),NOW,
+                                       exclude={primary['html_url']},
+                                       needed_at=NOW+timedelta(days=3))
+        self.assertFalse(selected)
+        self.assertEqual(rejected,{'reserved_for_primary':1,'stale_by_deadline':1})
