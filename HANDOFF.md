@@ -333,3 +333,12 @@ remained thin with counts of two and zero. Freshness and approval gates
 were preserved. A bounded local follow-up was scheduled to verify the
 first completed live refresh after scheduled-000004 and update this
 checkpoint. At the current check, that refresh had not yet completed.
+
+### Follow-up check on December 24
+
+The live state still records scheduled-000004 as the latest completed batch.
+Its seven-source manifest lists three fetched pages and four unchanged pages.
+The December 28 primary still has two candidates and a pending source review.
+The December 31 reserve still has zero. Both are thin. There were no new
+excerpts for the local 4B and 8B review. The next refresh was due at 20:07 IST
+subject to Mac availability, and the existing follow-up remains scheduled.
