@@ -305,3 +305,19 @@ rehearsal used 4B and 8B, held the edition for the required source and
 editorial reviews, and verified the reviewed SQLite export. The rehearsal
 agent was removed from launchd and recurring private preparation remains
 enabled. See reports/VALIDATION.md for the verification evidence.
+
+## First live refresh and local model assessment
+
+The first eligible recurring refresh on December 23 completed all seven
+approved source fetches. It prepared three primary and two reserve
+candidates, with both source review templates pending. The worker
+recorded the thin Thursday slot as missed and rolled the reserve forward.
+The December 24 refresh produced two candidates for December 28 and
+zero for December 31. The five-story gate held. Local 4B and 8B prepared a
+pending worksheet for the two available candidates.
+
+Ollama identified the existing Qwen3.8 27B as an NVFP4 MLX model. A local
+2,048-context smoke test failed before generation because Ollama required
+18.1 GiB with 17.3 GiB available after overhead. The tested setup cannot
+run that installed build. The existing 4B and 8B runner successfully
+completed both bounded tasks.
