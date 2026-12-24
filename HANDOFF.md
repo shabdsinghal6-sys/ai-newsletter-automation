@@ -348,3 +348,19 @@ latest completed batch. The primary intake and its pending review were
 unchanged, and the reserve had no intake. Neither slot had new excerpts
 for 4B or 8B. The next refresh was still scheduled for 14:37 UTC or later,
 subject to the Mac resource checks.
+
+### Phase 1 live acceptance check · December 24
+
+The Mac still showed scheduled-000004 as the latest completed refresh.
+The December 28 primary had two of five eligible stories with source
+review pending. The December 31 reserve had zero. There were no new
+claims for Qwen3 4B and neither slot was eligible for Qwen3 8B drafting.
+The scheduled follow-up remains in place for the next eligible refresh,
+due at 14:37 UTC (20:07 IST) or later under the normal resource checks.
+
+All 67 Mac regression tests passed, including the synthetic SQLite
+restore test. The heuristic release audit passed. Phase 1 live acceptance
+still requires candidate coverage, source approval, 8B drafting,
+independent claim verification and editorial approval. Encrypted backup
+and restore for real data require an approved destination and retention
+policy.
