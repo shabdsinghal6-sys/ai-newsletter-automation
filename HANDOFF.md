@@ -342,3 +342,9 @@ The December 28 primary still has two candidates and a pending source review.
 The December 31 reserve still has zero. Both are thin. There were no new
 excerpts for the local 4B and 8B review. The next refresh was due at 20:07 IST
 subject to Mac availability, and the existing follow-up remains scheduled.
+
+Rechecked at 07:12 UTC on December 24. Scheduled-000004 remained the
+latest completed batch. The primary intake and its pending review were
+unchanged, and the reserve had no intake. Neither slot had new excerpts
+for 4B or 8B. The next refresh was still scheduled for 14:37 UTC or later,
+subject to the Mac resource checks.
