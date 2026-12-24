@@ -321,3 +321,15 @@ Ollama identified the existing Qwen3.8 27B as an NVFP4 MLX model. A local
 18.1 GiB with 17.3 GiB available after overhead. The tested setup cannot
 run that installed build. The existing 4B and 8B runner successfully
 completed both bounded tasks.
+
+## Pending live claim review
+
+On December 24, Qwen3 4B and 8B reviewed the three flagged excerpts from
+the two primary candidates. Direct source comparison removed an inferred
+reporting behavior and an unsupported beta-only qualifier. The pending
+worksheet is in runtime/local-assistance/live-000004-primary-review.md.
+The reserve had no excerpts. Both December 28 and December 31 slots
+remained thin with counts of two and zero. Freshness and approval gates
+were preserved. A bounded local follow-up was scheduled to verify the
+first completed live refresh after scheduled-000004 and update this
+checkpoint. At the current check, that refresh had not yet completed.
