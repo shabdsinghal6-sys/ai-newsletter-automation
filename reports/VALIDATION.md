@@ -240,3 +240,14 @@ power, and the battery registry showed no connected external source at that
 check. Both temporary test agents were unloaded. The recurring job remained
 enabled and the tested 4B/8B edition remains private in the installed worker.
 The fresh live collection will start on an eligible normal tick.
+
+## December 23–24 live verification
+
+The scheduled-000001 manifest reports seven fetched sources.
+Its primary and reserve intake templates remained pending at three
+and two candidates. Following rollover the latest verified live refresh,
+scheduled-000004, had two primary candidates and no reserve candidates.
+Both slots were thin. The 24 GiB Apple M5 Pro rejected the installed
+Qwen3.8 27B NVFP4 MLX model with 17.3 GiB available after overhead and
+18.1 GiB required. The local 4B extraction and 8B review-question runs
+completed successfully. The resulting private worksheet remains pending.
