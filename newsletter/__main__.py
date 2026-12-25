@@ -93,7 +93,7 @@ def main():
     draft_parser.add_argument('--large', type=Path, default=runtime/'local-weights/qwen3-8b.gguf')
     export_parser.add_argument('--review', type=Path, required=True)
 
-    collector = commands.add_parser('collect-releases', help='Refresh the seven approved public release feeds')
+    collector = commands.add_parser('collect-releases', help='Refresh the approved public release feeds')
     collector.add_argument('job', metavar='batch')
     ranker = commands.add_parser('rank-releases', help='Rank a saved release batch locally')
     ranker.add_argument('job', metavar='batch')
