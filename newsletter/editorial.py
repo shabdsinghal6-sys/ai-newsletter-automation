@@ -5,6 +5,9 @@ from html import escape
 from .research import plain, unique, URL
 
 BANNER = 'FICTIONAL DEMO · PRIVATE · DO NOT SEND'
+STUDENT_STYLE = ('Write for curious students who may be new to AI. Use short sentences and familiar '
+                 'words. Explain essential technical terms in everyday language. Give a concrete example '
+                 'only if it follows from the facts or is clearly framed as an exercise.')
 
 
 def scripted(tier, event):
