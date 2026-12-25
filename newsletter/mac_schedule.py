@@ -7,7 +7,7 @@ import sys
 
 from .private_edition import draft_job, verify_job
 from .publication_history import check_baseline_history, history_key, read_history
-from .release_collection import collect, ranked_snapshot, saved_batch, utc_timestamp
+from .release_collection import PAGE_SIZE, collect, ranked_snapshot, saved_batch, utc_timestamp
 from .release_intake import checked_json, stage_intake
 from .research import ROOT
 from .schedule import slots
@@ -16,7 +16,6 @@ from .storage import atomic, digest, dump, folder, private
 REFRESH = timedelta(hours=12)
 RETRY = timedelta(hours=1)
 FRESH_REVIEW = timedelta(hours=2)
-MIN_IDLE = 5*60
 MIN_FREE_PERCENT = 30
 MIN_STORIES = 5
 LABEL = 'com.shabdsinghal.ai-newsletter-private'
@@ -26,21 +25,14 @@ LARGE = 'local-weights/qwen3-8b.gguf'
 
 
 def mac_resources():
-    """Read macOS availability without altering system power or sleep settings."""
-    def query(command):
-        return subprocess.run(command, check=True, timeout=5, capture_output=True, text=True).stdout
-
+    """Keep the existing memory floor for work on an awake Mac."""
     try:
-        power = query(['/usr/bin/pmset','-g','batt']).splitlines()[0]
-        idle_data = query(['/usr/sbin/ioreg','-c','IOHIDSystem','-d','4'])
-        memory_data = query(['/usr/bin/memory_pressure','-Q'])
-        idle = re.search(r'"HIDIdleTime" = (\d+)', idle_data)
+        memory_data = subprocess.run(['/usr/bin/memory_pressure','-Q'],
+                                     check=True,timeout=5,capture_output=True,text=True).stdout
         memory = re.search(r'System-wide memory free percentage: (\d+)%', memory_data)
-        return dict(ac_power="'AC Power'" in power,
-                    idle_enough=bool(idle and int(idle[1]) >= MIN_IDLE*10**9),
-                    memory_ok=bool(memory and int(memory[1]) >= MIN_FREE_PERCENT))
-    except (OSError, subprocess.SubprocessError, IndexError):
-        return dict(mac_resource_probe=False)
+        return dict(memory_ok=bool(memory and int(memory[1]) >= MIN_FREE_PERCENT))
+    except (OSError, subprocess.SubprocessError):
+        return dict(memory_ok=False)
 
 
 def initial():
@@ -146,18 +138,23 @@ def refresh(state_root, workspace, state, now, days, cached_batch, published, re
         raise FileNotFoundError('rehearsal batch not found')
 
     intakes = folder(workspace/'release-intakes')
-    excluded, reserved = set(), []
+    excluded, reserved, primary_projects = set(), [], set()
     for slot in state['slots']:
         role = slot['role']
+        deadline = utc_timestamp(slot['due'])
+        preliminary = role == 'reserve' and deadline - now > FRESH_REVIEW
         chosen, ranking = ranked_snapshot(batch,days,published=published,exclude=excluded,
-                                           needed_at=utc_timestamp(slot['due']))
-        if role=='primary':
-            chosen = chosen[:MIN_STORIES]
-            ranking['ranking'] = ranking['ranking'][:len(chosen)]
-            ranking['eligible'] = len(chosen)
+                                           per_project=PAGE_SIZE,needed_at=None if preliminary else deadline,
+                                           priority_companies=True)
+        if role == 'reserve':
+            chosen.sort(key=lambda row: (
+                preliminary and utc_timestamp(row['published_at'])+timedelta(days=days) < deadline,
+                row['project'] in primary_projects))
         signature = digest(dump(dict(releases=[item['release'] for item in chosen],
-                                     primary=reserved, history=history_key(published))))
-        if slot.get('fingerprint') != signature:
+                                     primary=reserved, history=history_key(published),
+                                     editorial_target=MIN_STORIES, preliminary=preliminary)))
+        retry_screen = slot.get('status') == 'screening_incomplete' and slot.get('batch') != batch.name
+        if slot.get('fingerprint') != signature or retry_screen:
             if slot.get('intake'):
                 event(state,now,'slot_intake_replaced',due=slot['due'],intake=slot['intake'],draft=slot.get('draft'))
             slot.update(fingerprint=signature, intake=None, draft=None, status='thin', candidate_count=0)
@@ -171,18 +168,24 @@ def refresh(state_root, workspace, state, now, days, cached_batch, published, re
                 pending['work'][role] = dict(name=name,attempt=serial,fingerprint=signature)
                 save_state(state_root,state)
                 stage_intake(batch,intakes/name,days,workspace/SERVER,workspace/SMALL,
-                             published=published,history=recent,selection=(chosen,ranking),reserved=reserved)
+                             published=published,history=recent,selection=(chosen,ranking),reserved=reserved,
+                             large=workspace/LARGE,target=MIN_STORIES,
+                             preliminary_deadline=deadline if preliminary else None)
             slot['intake'] = name
             info = checked_json(intakes/name/'intake.json')
             slot['candidate_count'] = len(info['entries'])
             slot['status'] = 'awaiting_source_review' if slot['candidate_count']>=MIN_STORIES else 'thin'
+            if info.get('editorial_screen',{}).get('status') == 'model_review_incomplete':
+                slot['status'] = 'screening_incomplete'
+            if info.get('deadline_recheck_required') and slot['candidate_count'] >= MIN_STORIES:
+                slot['status'] = 'preliminary_needs_refresh'
         slot.update(refreshed_at=now.isoformat(), batch=batch.name, refresh_required=False)
-        if role=='primary' and chosen:
-            excluded.update(item['release']['html_url'] for item in chosen)
-            if slot.get('intake'):
-                entries = checked_json(intakes/slot['intake']/'intake.json')['entries']
-                reserved.extend((row['url'],row['passages'][i])
-                                for row in entries.values() for i in row['suggested_indices'])
+        if role=='primary' and slot.get('intake'):
+            entries = checked_json(intakes/slot['intake']/'intake.json')['entries']
+            primary_projects.update(entries)
+            excluded.update(row['url'] for row in entries.values())
+            reserved.extend((row['url'],row['passages'][i])
+                            for row in entries.values() for i in row['suggested_indices'])
         save_state(state_root,state)
     state.update(pending=None,next_refresh=(now+REFRESH).isoformat(),history_key=history_key(published))
     event(state,now,'buffer_refreshed',batch=batch.name,
@@ -193,7 +196,8 @@ def refresh(state_root, workspace, state, now, days, cached_batch, published, re
 def advance_reviewed(state_root, workspace, state, now, published, resources):
     for slot in state['slots']:
         intake_name = slot.get('intake')
-        if not intake_name or slot.get('refresh_required') or slot.get('candidate_count',0)<MIN_STORIES:
+        if (not intake_name or slot.get('refresh_required') or slot.get('status') == 'preliminary_needs_refresh'
+                or slot.get('candidate_count',0)<MIN_STORIES):
             continue
         intake = workspace/'release-intakes'/intake_name
         baseline = intake/'baseline'
