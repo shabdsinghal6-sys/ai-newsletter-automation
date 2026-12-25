@@ -1,10 +1,11 @@
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from subprocess import CompletedProcess, TimeoutExpired
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import unittest
 
-from newsletter.mac_schedule import tick, read_state
+from newsletter.mac_schedule import mac_resources, tick, read_state
 from newsletter.storage import atomic,dump,folder
 
 START = datetime(2026,12,21,20,tzinfo=timezone.utc)
@@ -12,6 +13,18 @@ READY = lambda: {'ready':True}
 
 
 class MacSchedule(unittest.TestCase):
+    def test_resource_check_uses_only_the_existing_memory_floor(self):
+        command = ['/usr/bin/memory_pressure','-Q']
+        with patch('newsletter.mac_schedule.subprocess.run') as run:
+            for output, ready in [('System-wide memory free percentage: 30%',True),
+                                  ('System-wide memory free percentage: 29%',False),
+                                  ('unrecognized output',False)]:
+                run.return_value = CompletedProcess(command,0,stdout=output)
+                self.assertEqual(mac_resources(), {'memory_ok':ready})
+                run.assert_called_with(command,check=True,timeout=5,capture_output=True,text=True)
+            run.side_effect = TimeoutExpired(command,5)
+            self.assertEqual(mac_resources(), {'memory_ok':False})
+
     def test_interrupted_collection_resumes_same_batch_after_backoff(self):
         with TemporaryDirectory() as path:
             workspace=Path(path)
@@ -57,7 +70,7 @@ class MacSchedule(unittest.TestCase):
             after=datetime(2026,12,24,3,tzinfo=timezone.utc)
             def fail(*args):
                 raise AssertionError('ineligible Mac must not collect')
-            result=tick(schedule,workspace,after,fail,resources=lambda:{'idle':False})
+            result=tick(schedule,workspace,after,fail,resources=lambda:{'memory_ok':False})
             self.assertFalse(result.get('release_allowed',False))
             primary,reserve=result['slots']
             self.assertEqual(primary['draft'],'reserve-test')
