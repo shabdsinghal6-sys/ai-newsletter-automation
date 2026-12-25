@@ -4,8 +4,8 @@ from datetime import datetime, timedelta, timezone
 import os
 import sqlite3
 
-from .grounded_field_trial import REPOSITORIES
-from .release_collection import TAG, utc_timestamp
+from .release_sources import PROJECTS_BY_REPOSITORY, valid_release_tag
+from .release_collection import utc_timestamp
 from .research import load
 from .storage import digest, dump, folder, private, verify_latest
 
@@ -62,8 +62,9 @@ def check_baseline_history(baseline, urls):
 
 def approved_url(url):
     base, separator, tag = url.rpartition('/releases/tag/')
-    return bool(separator and TAG.fullmatch(tag) and
-                base in {f'https://github.com/{repo}' for repo in REPOSITORIES.values()})
+    project = PROJECTS_BY_REPOSITORY.get(base.removeprefix('https://github.com/'))
+    return bool(separator and base.startswith('https://github.com/') and project
+                and valid_release_tag(project, tag))
 
 
 def record_publication(path, job, version, confirmation, now=None):
