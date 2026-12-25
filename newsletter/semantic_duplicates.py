@@ -64,10 +64,11 @@ def same_change(generate, left, right, left_url, right_url):
     return True
 
 
-def deduplicate(generate, sources, history, reserved=()):
+def deduplicate(generate, sources, history, reserved=(), *, accepted=()):
     """Return retained passage sets and auditable decisions, preserving rank order."""
     known = [(url, text, 'publication') for url,text in history]
     known.extend((url, text, 'primary') for url,text in reserved)
+    known.extend((url, text, 'batch') for url,text in accepted)
     remaining = PAIR_BUDGET
     decisions = []
     selected = []
