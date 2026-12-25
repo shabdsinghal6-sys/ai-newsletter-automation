@@ -5,23 +5,18 @@ from pathlib import Path
 import re
 
 from .local_llama import CompletionError, model_server
+from .editorial import STUDENT_STYLE
+from .release_sources import REPOSITORIES, valid_release_tag
 from .release_trial import INTEGER, INTERNAL, STRING, array, obj
 from .research import load, plain
 
 MIN_EDITION_WORDS = 1000
 MAX_EDITION_WORDS = 1400
-ACTION = re.compile(r'^(?:Choose|Pick|Create|Prepare|Record|Save|Write|Run|Compare|Check|'
-                    r'Inspect|Review|Repeat|Keep|Set|Use|Start|Build|Test|Measure|'
-                    r'Document|List|Capture|Identify|Define|Try|Collect|Note|Time|Interrupt)\b', re.I)
-REPOSITORIES = {
-    'pytorch': 'pytorch/pytorch',
-    'vllm': 'vllm-project/vllm',
-    'diffusers': 'huggingface/diffusers',
-    'onnxruntime': 'microsoft/onnxruntime',
-    'anthropic-sdk-python': 'anthropics/anthropic-sdk-python',
-    'openai-python': 'openai/openai-python',
-    'transformers': 'huggingface/transformers',
-}
+ACTION_WORDS = ('Choose', 'Pick', 'Create', 'Prepare', 'Record', 'Save', 'Write', 'Run',
+                'Compare', 'Check', 'Inspect', 'Review', 'Repeat', 'Keep', 'Set', 'Use',
+                'Start', 'Build', 'Test', 'Measure', 'Document', 'List', 'Capture',
+                'Identify', 'Define', 'Try', 'Collect', 'Note', 'Time', 'Interrupt')
+ACTION = re.compile(r'^(?:' + '|'.join(ACTION_WORDS) + r')\b', re.I)
 EXPERIMENTS = {
     'pytorch': 'Plan a regression test for migrating an existing serialized model. Compare a known-good baseline and a documented replacement, without naming APIs.',
     'vllm': 'Compare a known-good serving container with an upgrade image and inspect the actual runtime dependencies. Avoid assuming any supported configuration.',
@@ -54,13 +49,13 @@ def checked_sources(cache, baseline):
         release = load(cache / (key + '.json'))
         tag = details['tag']
         expected_url = 'https://github.com/' + REPOSITORIES[key] + '/releases/tag/' + tag
-        if (not re.fullmatch(r'v?[0-9]+(?:\.[0-9]+){1,3}', tag)
+        if (not valid_release_tag(key, tag)
                 or details['url'] != expected_url
                 or release['draft'] or release['prerelease'] or story['url'] != details['url']
                 or release['html_url'] != details['url'] or release['tag_name'] != details['tag']
                 or release['published_at'][:10] != details['day']):
             raise ValueError(f'release identity changed: {key}')
-        if 'exercise_topic' in story and not plain(story['exercise_topic'], limit=320):
+        if not plain(story.get('exercise_topic', EXPERIMENTS.get(key)), limit=320):
             raise ValueError(f'invalid reviewed exercise topic: {key}')
         passages = details['passages']
         source_lines = {line.strip() for line in release['body'].splitlines()}
@@ -115,21 +110,26 @@ def acceptable_steps(steps):
 
 def draft_exercise(generate, story, output, story_count=7, minimum=None):
     key = story['project']
-    topic = story.get('exercise_topic', EXPERIMENTS[key])
+    topic = story.get('exercise_topic', EXPERIMENTS.get(key))
     lead = story_words(story)
-    rules = ('Start every action with a verb such as Choose, Prepare, Record, Run, Compare, Check, '
-             'or Document, and end it with a period. Use no versions, claims about products, predicted '
-             'results, links, commands or Markdown. Use only documented configurations. ')
+    rules = ('Start each sentence with exactly one of these allowed words: '
+             + ', '.join(ACTION_WORDS) + '. End each sentence with a period. '
+             'Use no versions, product claims, predicted results, links, commands or Markdown. '
+             'Use only documented configurations. Stay on the exercise topic. ')
     steps = []
     seen = set()
     minimum = (987 + story_count-1)//story_count if minimum is None else minimum
     maximum = 1337//story_count
     for attempt in range(5):
-        size = (11 if story_count == 7 else 14) if not steps else 3
+        if len(steps) == 16:
+            shortest = set(sorted(range(len(steps)), key=lambda i: words(steps[i]))[:4])
+            steps = [step for i, step in enumerate(steps) if i not in shortest]
+        size = (11 if story_count == 7 else 14) if not steps else min(5, 16-len(steps))
         schema = obj(steps={**array(STRING), 'minItems':size, 'maxItems':size})
         prompt = (f'Write exactly {size} practical actions for a newsletter reader. '
                   'Each array item is a detailed, standalone sentence describing what to do, '
-                  'what to hold fixed, or what to observe. ' + rules + 'Exercise topic: ' + topic)
+                  'what to hold fixed, or what to observe. Aim for 16 to 22 words per action. '
+                  + rules + STUDENT_STYLE + ' Exercise topic: ' + topic)
         if steps:
             prompt += (' Add new concrete follow-up measurements or reproducibility checks, '
                        'without repeating these actions: ' + json.dumps(steps))
@@ -140,6 +140,8 @@ def draft_exercise(generate, story, output, story_count=7, minimum=None):
             continue
         save(output / f'{key}-attempt-{attempt+1}.json', model)
         for value in model['steps']:
+            if len(steps) == 16:
+                break
             if not isinstance(value, str):
                 continue
             step = value.strip()
