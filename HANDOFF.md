@@ -364,3 +364,21 @@ still requires candidate coverage, source approval, 8B drafting,
 independent claim verification and editorial approval. Encrypted backup
 and restore for real data require an approved destination and retention
 policy.
+
+## Phase 1 private acceptance complete · December 25, 2026
+
+The owner approved the December 28 primary's five sources and edited draft.
+Its 1,242-word private export matched the SQLite snapshot. The owner then
+requested an immediate reserve test. The isolated test refreshed 25 official
+sources, found five distinct stories fresh at collection, ran local Qwen 4B
+and 8B, and verified the independently reviewed 1,304-word export. Both
+approval gates were exercised. No scheduled December 31 approval or
+publication was recorded.
+
+The 25-source Mac worker retains the normal schedule, memory protection, and
+student-focused editorial priority. The encrypted restore, live missed-run
+recovery, model provenance checks, and the patched macOS trust-bundle request
+were verified. All 74 Phase 1 tests and the source audit passed. See
+[private acceptance](reports/PRIVATE_ACCEPTANCE.md) for the conditions and
+evidence. The initial four manual reviews remain part of real operation, and
+the scheduled reserve still needs its own fresh intake and review.
