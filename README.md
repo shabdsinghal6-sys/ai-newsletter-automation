@@ -114,12 +114,13 @@ directories to both `private-draft` and `private-export`. The checked baseline
 can include an `exercise_topic` on each story to guide 8B for a different
 release. It is checked as part of the staged draft along with the locked claims.
 
-## Collect, rank and review the seven approved release feeds
+## Collect, rank and review the approved release feeds
 
 Run these explicit commands from the project directory. Each collection makes up
 to one HTTPS request per approved GitHub repository, keeps only release metadata
 and notes, and reuses cached pages on HTTP 304. The seven-day window is measured
-from the batch's recorded collection time in UTC.
+from the batch's recorded collection time in UTC. See [source access](reports/SOURCE_ACCESS.md)
+for the allowlist and its access rules.
 
 ```sh
 python3 -B -m newsletter collect-releases example-batch
@@ -134,6 +135,11 @@ The rank report includes the window, scores, reasons for rejection, and source
 URLs. It ranks releases by recency and substantive change signals and keeps at
 most one per project. Thin results stay eligible for research. A full private
 edition requires at least five independently reviewed source stories.
+
+The live edition prioritizes useful official news from Anthropic, DeepSeek,
+OpenAI and ChatGPT, NVIDIA, and xAI and Grok. Lead with product changes students
+can understand and use. Use short sentences, explain essential terms, and
+preserve the source's scope and qualifiers.
 
 Review the proposed 4B excerpts and the exact cached notes in
 `runtime/release-intakes/example-intake/`. Copy the source review template to an
@@ -190,8 +196,9 @@ python3 -B -m newsletter schedule-status
 ```
 
 The agent runs at user-session load and checks hourly. The worker computes the
-Monday and Thursday 08:00 deadlines in Asia/Kolkata. It checks for AC power,
-at least five minutes of idle time, and a usable memory reading before work.
+Monday and Thursday 08:00 deadlines in Asia/Kolkata. An awake Mac can run the
+worker while on battery or in use, provided the existing 30% available-memory
+check passes.
 It refreshes about every twelve hours and checks again near a deadline. A
 failed refresh or draft is held for retry. The SQLite publication history
 continues to apply when the scheduler ranks sources.
@@ -199,9 +206,12 @@ continues to apply when the scheduler ranks sources.
 The state shows the primary and reserve due dates, intake IDs, draft IDs, and
 which reviews are pending. The reserve excludes primary releases and compares
 its 4B suggestions against primary evidence. Slots with fewer than five
-eligible stories are marked thin. A reserve rolled into the primary slot
-requires a fresh source check. Finish source review using the listed intake
-ID. On a later eligible tick the worker drafts with 4B and 8B. Submit the
+eligible stories are marked thin. A distant reserve can hold a preliminary
+shortlist from the current freshness window. If any candidate ages out by
+the reserve deadline, the intake stays blocked for source approval until a
+fresh deadline-based check. Rollover into the primary slot also requires a
+fresh check. Finish source review using the listed eligible intake ID. On a
+later eligible tick the worker drafts with 4B and 8B. Submit the
 separate editorial review through `private-export`, using the cache and
 baseline from that slot's intake. The scheduler never exports or sends on
 its own.
@@ -240,9 +250,14 @@ The installed plist is
 The user agent checks at login and at minute 05 of each hour. On an
 eligible check it proceeds to the same explicit source and editorial
 review gates described above. Its `runtime/schedule/live/state.json`
-shows whether it prepared an intake or deferred for power, idle time or
-memory. The weekly deadlines remain Monday and Thursday at 08:00
+shows whether it prepared an intake or deferred for memory. The weekly
+deadlines remain Monday and Thursday at 08:00
 Asia/Kolkata.
+
+From the Documents checkout, run `python3 -B live_review.py` to check the
+last completed batch, distinct release links, and approval holds. Add
+`--qwen` on an eligible Mac to generate source-bound claim proposals.
+The tool leaves source and editorial decisions pending.
 
 The GitHub project remains the source of reviewed code. Deploy reviewed
 changes to the worker's `newsletter/` package before asking launchd to
