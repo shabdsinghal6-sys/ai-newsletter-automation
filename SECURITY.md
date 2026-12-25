@@ -55,13 +55,18 @@ owner-only. The result is a private preview with publication disabled.
 
 ## Collection boundaries
 
-The collector uses only the seven configured HTTPS GitHub Releases API endpoints.
+The collector uses only the allowlisted HTTPS GitHub Releases API endpoints.
 Requests are bounded by response size, page size, and timeout. Redirects, fetching
 article links, running release-note commands, and downloading release assets are
 outside the collector. Only whitelisted release fields are saved. Limits and rejections
 are enforced before source data is passed to a model or shown in a preview.
 Ranking and reviewed export are local. Exact release identity, excerpts and
 the intake review digest are checked before the source ledger is created.
+
+On macOS the collector uses Apple's command-line CA bundle at
+`/etc/ssl/cert.pem`. The installed macOS 27.2.1 bundle excludes the eMudhra
+roots flagged in Apple's notice. The Homebrew Python default bundle on this
+Mac still contained those roots when checked. [Apple notice](https://support.apple.com/en-us/149555)
 
 ## History and semantic filter
 
@@ -75,7 +80,7 @@ preview records itself as published.
 ## Scheduler runtime boundaries
 
 The launchd agent is per-user. The project uses fixed macOS resource queries
-and the existing seven-source collector. The scheduler uses the same local
+and the allowlisted release collector. The scheduler uses the same local
 model lock as manual extraction and drafting, and each model server closes at
 the end of its stage. It makes no power, privacy or system configuration
 changes. A generated plist must use a project location accessible to the
